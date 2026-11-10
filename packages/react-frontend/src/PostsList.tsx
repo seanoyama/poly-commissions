@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import BarterOfferForm from "./BarterOfferForm";
+import { useAuth } from "./SessionContext";
 
 type Post = {
   id: string;
@@ -8,8 +10,10 @@ type Post = {
   category: string;
   location: string;
   image: string;
+  user_id: string;
 };
 export default function PostsList(props: any) {
+  const { user } = useAuth();
   const user_id = props.user_id;
   const refreshKey = props.refreshKey;
   // url variable in case we go #public
@@ -71,6 +75,9 @@ export default function PostsList(props: any) {
                 {post.category} · {post.location}
               </p>
             </div>
+            {user && post.user_id !== user.id && (
+              <BarterOfferForm postId={post.id} postTitle={post.title} />
+            )}
           </article>
           <br></br>
           </div>

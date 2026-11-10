@@ -1,7 +1,7 @@
 import {useAuth} from "./SessionContext";
 
 export default function Sidebar() {
-  const {session, user} = useAuth();
+  const {user} = useAuth();
   let user_url = "http://localhost:5173/users/"+user?.id;
   return (
     <section className="sidebar">
