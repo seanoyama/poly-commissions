@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import {useAuth} from "./SessionContext";
+import { useAuth } from "./SessionContext";
+import {UserName} from "./services/userData";
 
 type Chat = {
   id: string;
@@ -10,21 +11,24 @@ type Chat = {
   created_at: string;
 };
 export default function ChatsList(props: any) {
-  const {session, user} = useAuth();
+  const { session, user } = useAuth();
   const chat_id = props.chat_id;
   const refreshKey = props.refreshKey;
   // url variable in case we go #public
   let API_URL = "http://localhost:8000";
+  let url = `${API_URL}/chats`;
+    console.log(user);
+    if (user) {
+      url += `?user=${encodeURIComponent(user?.id)}`;
+    }
+    console.log(url);
   
   const [chats, setChats] = useState<Chat[]>([]);
   const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let url = `${API_URL}/chats`;
-    if (user) {
-      url += `?user=${encodeURIComponent(user?.id)}`;
-    }
+    
 
     setLoading(true);
     setError("");
@@ -47,11 +51,8 @@ export default function ChatsList(props: any) {
       });
   }, [chat_id, refreshKey]);
 
-  if(!session || !user) return (
-    <div>
-      Please log in to view your messages.
-    </div>
-  )
+  if (!session || !user)
+    return <div>Please log in to view your messages.</div>;
 
   return (
     <div>
@@ -64,10 +65,12 @@ export default function ChatsList(props: any) {
       <section className="posts-list-grid">
         {chats.map((chat) => (
           <div>
-          <a href={`http://localhost:5173/messages/${chat.id}`}>Chat ID: {chat.id}</a>
-          <br></br>
+            <a
+              href={`http://localhost:5173/messages/${chat.id}`}>
+              Chat with <UserName uuid={chat.user_one}/> and <UserName uuid={chat.user_two}/> <br></br>
+            </a>
+            <br></br>
           </div>
-                    
         ))}
       </section>
     </div>
