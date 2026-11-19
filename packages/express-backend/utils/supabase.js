@@ -25,3 +25,17 @@ export const supabase = createClient(
     }
   }
 );
+
+export function createUserClient(accessToken) {
+  return createClient(supabaseUrl, supabaseServiceRoleKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false
+    },
+    global: {
+      headers: {
+        Authorization: `Bearer ${accessToken}`
+      }
+    }
+  });
+}

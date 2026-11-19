@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "./SessionContext";
+import { supabase } from "./supabase";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
@@ -19,9 +20,19 @@ export default function BarterRequestsList({ chatId }: { chatId?: string }) {
   const [requests, setRequests] = useState<Request[]>([]);
   const [error, setError] = useState("");
 
-  function load() {
+  async function getAuthorizationHeader() {
+    const { data: { session } } = await supabase.auth.getSession();
+    return session ? { Authorization: `Bearer ${session.access_token}` } : null;
+  }
+
+  async function load() {
     if (!chatId) return;
-    fetch(`${API_URL}/exchange-requests?chat_id=${encodeURIComponent(chatId)}`)
+    const authorization = await getAuthorizationHeader();
+    if (!authorization) {
+      setError("Your session has expired. Please sign in again.");
+      return;
+    }
+    fetch(`${API_URL}/exchange-requests?chat_id=${encodeURIComponent(chatId)}`, { headers: authorization })
       .then((response) => response.ok ? response.json() as Promise<Request[]> : Promise.reject(new Error("Could not load barter requests")))
       .then(setRequests)
       .catch((err: Error) => setError(err.message));
@@ -31,10 +42,15 @@ export default function BarterRequestsList({ chatId }: { chatId?: string }) {
 
   async function respond(requestId: string, status: "accepted" | "declined") {
     if (!user) return;
+    const authorization = await getAuthorizationHeader();
+    if (!authorization) {
+      setError("Your session has expired. Please sign in again.");
+      return;
+    }
     const response = await fetch(`${API_URL}/exchange-requests/${requestId}`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user_id: user.id, status }),
+      headers: { "Content-Type": "application/json", ...authorization },
+      body: JSON.stringify({ status }),
     });
     if (!response.ok) {
       setError("Could not update barter request.");

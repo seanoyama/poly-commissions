@@ -23,6 +23,7 @@
     "build": "npm run build --workspaces --if-present"
   },
   "devDependencies": {
+    "jest": "^30.5.2",
     "nodemon": "^1.19.4"
   },
   "workspaces": [

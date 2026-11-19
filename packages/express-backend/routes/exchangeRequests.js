@@ -1,13 +1,43 @@
 import express from "express";
-import { supabase } from "../utils/supabase.js";
+import { createUserClient, supabase } from "../utils/supabase.js";
 
 const router = express.Router();
 
-const fail = (res, err) =>
-  res.status(500).json({ error: `Request failed: ${err.message}` });
+const fail = (res, err) => {
+  console.error("Exchange request failed:", {
+    code: err.code,
+    message: err.message,
+    details: err.details,
+    hint: err.hint,
+  });
+  res.status(500).json({
+    error: `Request failed: ${err.message}`,
+    code: err.code,
+  });
+};
+const isUuid = (value) =>
+  typeof value === "string" &&
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 
-async function findOrCreateChat(firstUserId, secondUserId) {
-  const { data: existing, error: existingError } = await supabase
+async function requireUser(req, res, next) {
+  const authorization = req.get("authorization");
+  const token = authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
+  if (!token) {
+    return res.status(401).json({ error: "Authentication required." });
+  }
+
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data.user) {
+    return res.status(401).json({ error: "Invalid or expired session." });
+  }
+
+  req.user = data.user;
+  req.accessToken = token;
+  next();
+}
+
+async function findOrCreateChat(db, firstUserId, secondUserId) {
+  const { data: existing, error: existingError } = await db
     .from("chats")
     .select("*")
     .or(`and(user_one.eq.${firstUserId},user_two.eq.${secondUserId}),and(user_one.eq.${secondUserId},user_two.eq.${firstUserId})`)
@@ -16,7 +46,7 @@ async function findOrCreateChat(firstUserId, secondUserId) {
   if (existing) return existing;
 
   const [user_one, user_two] = [firstUserId, secondUserId].sort();
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from("chats")
     .insert({ user_one, user_two })
     .select()
@@ -25,14 +55,17 @@ async function findOrCreateChat(firstUserId, secondUserId) {
   return data;
 }
 
+router.use(requireUser);
+
 router.get("/", async (req, res) => {
   const { chat_id } = req.query;
-  if (typeof chat_id !== "string") {
+  if (!isUuid(chat_id)) {
     return res.status(400).json({ error: "chat_id is required." });
   }
 
   try {
-    const { data, error } = await supabase
+    const db = createUserClient(req.accessToken);
+    const { data, error } = await db
       .from("exchange_requests")
       .select("*, requested_post:posts!exchange_requests_requested_post_id_fkey(title), offered_post:posts!exchange_requests_offered_post_id_fkey(title)")
       .eq("chat_id", chat_id)
@@ -45,15 +78,17 @@ router.get("/", async (req, res) => {
 });
 
 router.post("/", async (req, res) => {
-  const { user_id, requested_post_id, offered_post_id, off_app_offer_text, note } = req.body;
+  const { requested_post_id, offered_post_id, off_app_offer_text, note } = req.body;
+  const user_id = req.user.id;
   const hasPostOffer = typeof offered_post_id === "string" && offered_post_id.length > 0;
   const hasTextOffer = typeof off_app_offer_text === "string" && off_app_offer_text.trim().length > 0;
-  if (typeof user_id !== "string" || typeof requested_post_id !== "string" || hasPostOffer === hasTextOffer) {
+  if (!isUuid(requested_post_id) || (hasPostOffer && !isUuid(offered_post_id)) || hasPostOffer === hasTextOffer) {
     return res.status(400).json({ error: "Choose exactly one PolyCommission or off-app offer." });
   }
 
   try {
-    const { data: requestedPost, error: requestedError } = await supabase
+    const db = createUserClient(req.accessToken);
+    const { data: requestedPost, error: requestedError } = await db
       .from("posts")
       .select("id, title, user_id")
       .eq("id", requested_post_id)
@@ -65,7 +100,7 @@ router.post("/", async (req, res) => {
     }
 
     if (hasPostOffer) {
-      const { data: offeredPost, error: offeredError } = await supabase
+      const { data: offeredPost, error: offeredError } = await db
         .from("posts")
         .select("user_id")
         .eq("id", offered_post_id)
@@ -76,8 +111,8 @@ router.post("/", async (req, res) => {
       }
     }
 
-    const chat = await findOrCreateChat(user_id, requestedPost.user_id);
-    const { data: request, error: requestError } = await supabase
+    const chat = await findOrCreateChat(db, user_id, requestedPost.user_id);
+    const { data: request, error: requestError } = await db
       .from("exchange_requests")
       .insert({
         chat_id: chat.id,
@@ -92,7 +127,7 @@ router.post("/", async (req, res) => {
       .single();
     if (requestError) throw requestError;
 
-    const { error: messageError } = await supabase.from("messages").insert({
+    const { error: messageError } = await db.from("messages").insert({
       chat_id: chat.id,
       user_id,
       body: `New barter request for ${requestedPost.title}.`,
@@ -105,13 +140,15 @@ router.post("/", async (req, res) => {
 });
 
 router.patch("/:id", async (req, res) => {
-  const { user_id, status } = req.body;
-  if (typeof user_id !== "string" || !["accepted", "declined"].includes(status)) {
-    return res.status(400).json({ error: "A user and accepted or declined status are required." });
+  const { status } = req.body;
+  const user_id = req.user.id;
+  if (!isUuid(req.params.id) || !["accepted", "declined"].includes(status)) {
+    return res.status(400).json({ error: "An accepted or declined status is required." });
   }
 
   try {
-    const { data: request, error } = await supabase
+    const db = createUserClient(req.accessToken);
+    const { data: request, error } = await db
       .from("exchange_requests")
       .select("*")
       .eq("id", req.params.id)
@@ -121,14 +158,14 @@ router.patch("/:id", async (req, res) => {
     if (request.recipient_id !== user_id) return res.status(403).json({ error: "Only the recipient can respond." });
     if (request.status !== "pending") return res.status(409).json({ error: "This request has already been resolved." });
 
-    const { data: updated, error: updateError } = await supabase
+    const { data: updated, error: updateError } = await db
       .from("exchange_requests")
       .update({ status, responded_at: new Date().toISOString() })
       .eq("id", request.id)
       .select()
       .single();
     if (updateError) throw updateError;
-    await supabase.from("messages").insert({
+    await db.from("messages").insert({
       chat_id: request.chat_id,
       user_id,
       body: `Barter request ${status}.`,

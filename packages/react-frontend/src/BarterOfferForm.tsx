@@ -1,9 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "./SessionContext";
+import { supabase } from "./supabase";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 type OwnPost = { id: string; title: string };
+const isUuid = (value: string) =>
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 
 export default function BarterOfferForm({ postId, postTitle }: { postId: string; postTitle: string }) {
   const { user } = useAuth();
@@ -26,14 +29,23 @@ export default function BarterOfferForm({ postId, postTitle }: { postId: string;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const userId = user?.id;
-    if (!userId) return;
+    if (!isUuid(postId) || (offerKind === "post" && !isUuid(offeredPostId))) {
+      setError("Choose a valid PolyCommission before sending a barter request.");
+      return;
+    }
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      setError("Your session has expired. Please sign in again.");
+      return;
+    }
     setError("");
     const response = await fetch(`${API_URL}/exchange-requests`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.access_token}`,
+      },
       body: JSON.stringify({
-        user_id: userId,
         requested_post_id: postId,
         offered_post_id: offerKind === "post" ? offeredPostId : undefined,
         off_app_offer_text: offerKind === "off_app" ? offAppOffer : undefined,

@@ -1,13 +1,5 @@
 import { useState, type FormEvent } from "react";
-
-const API_URL = "http://localhost:8000";
-
-type LoginResponse = {
-  error?: string;
-  user?: {
-    email?: string | null;
-  };
-};
+import { supabase } from "./supabase";
 
 export default function LoginForm() {
   const [error, setError] = useState("");
@@ -27,29 +19,15 @@ export default function LoginForm() {
     const password = String(formData.get("password"));
 
     try {
-      const response = await fetch(`${API_URL}/auth/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ email, password })
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
       });
-
-      //const { user, session, error } = await supabase.auth.signIn({
-      //email: 'example@email.com',
-      //password: 'example-password',
-      //})
-
-      const result = (await response.json()) as LoginResponse;
-
-      if (!response.ok) {
-        throw new Error(result.error ?? "Unable to log in.");
+      if (error || !data.user || !data.session) {
+        throw new Error(error?.message ?? "Unable to log in.");
       }
 
-      setMessage(
-        `Logged in as ${result.user?.email ?? email}.`
-      );
-      // window.location.reload();
+      setMessage(`Logged in as ${data.user.email ?? email}.`);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Unable to log in."
