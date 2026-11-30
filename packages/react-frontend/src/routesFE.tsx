@@ -6,7 +6,9 @@ import ProfilePage from "./pages/ProfilePage";
 import ChatsPage from "./pages/ChatsPage";
 import PostInfoPage from "./pages/PostInfoPage";
 import { Routes, Route } from "react-router-dom";
-
+// import { type RouteConfig, index } from '@react-router/dev/routes';
+ 
+// export default [index('routes/home.tsx')] ;
 export default function RoutesFE() {
 
   return (
@@ -20,4 +22,4 @@ export default function RoutesFE() {
       <Route path="/signup" element={<SignupPage />} />
     </Routes>
   );
-}
+} 
