@@ -67,7 +67,7 @@ export default function ChatsList(props: any) {
         {chats.map((chat) => (
           <div>
             <a
-              href={`http://localhost:5173/messages/${chat.id}`}>
+              href={`/messages/${chat.id}`}>
               Chat with <UserName uuid={chat.user_one}/> and <UserName uuid={chat.user_two}/> <br></br>
             </a>
             <br></br>

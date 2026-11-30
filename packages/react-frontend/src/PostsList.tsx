@@ -73,7 +73,7 @@ export default function PostsList(props: any) {
                   {post.category} · {post.location}
                 </p>
                 <a
-                  href={`http://localhost:5173/posts/${post.id}`}>
+                  href={`/posts/${post.id}`}>
                   View More
                 </a>
               </div>
