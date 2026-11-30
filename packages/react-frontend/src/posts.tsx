@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { useAuth } from "./SessionContext";
 import PostsList from "./PostsList";
 import PhotoUpload from "./photoUpload";
 //import PayPal from "../paypal.";
@@ -17,6 +18,7 @@ const CATEGORIES = [
 ];
 
 export default function Posts() {
+  const { user } = useAuth();
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
   const [category, setCategory] = useState("");
@@ -34,6 +36,13 @@ export default function Posts() {
     setError("");
     setMessage("");
 
+    console.log("submit fired", {user, image });
+
+    if (!user) {
+      setError("You must be logged in to create a listing.");
+      return;
+    }
+
     if (!image) {
       setError("Please upload a photo first.");
       return;
@@ -43,16 +52,17 @@ export default function Posts() {
 
     try {
       const response = await fetch(`${API_URL}/posts`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title,
-          price: Number(price),
-          category,
-          location,
-          image
-        })
-      });
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    title,
+    price,
+    category,
+    location,
+    images: [image],
+    user_id: user.id,
+  }),
+});
 
       if (!response.ok) {
         const data = await response.json().catch(() => null);
@@ -67,7 +77,7 @@ export default function Posts() {
       setLocation("");
       setImage("");
       setMessage("Your listing was created!");
-      setRefreshKey((k) => k + 1); // refetches the list + resets the uploader
+      setRefreshKey((k) => k + 1); 
     } catch (err) {
       setError(
         err instanceof Error
