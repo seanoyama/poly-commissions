@@ -1,4 +1,4 @@
-import {react_url} from "./constants"
+// import {react_url} from "./constants"
 export default function Navbar() {
   // const URL = "http://localhost:5173";
   return (
@@ -8,13 +8,13 @@ export default function Navbar() {
       </h1>
       <ul className="nav-list">
         <li>
-          <a href={`${react_url}/`}>About</a>
+          <a href={`/`}>About</a>
         </li>
         <li>
-          <a href={`${react_url}/login`}>Login</a>
+          <a href={`/login`}>Login</a>{/* ${react_url} */}
         </li>
         <li>
-          <a href={`${react_url}/signup`}>Sign Up</a>
+          <a href={`/signup`}>Sign Up</a>
         </li>
       </ul>
     </nav>
