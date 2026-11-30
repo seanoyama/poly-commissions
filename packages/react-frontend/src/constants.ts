@@ -2,4 +2,4 @@ export const API_URL = "";//import.meta.env.VITE_API_URL ?? "http://localhost:80
 export const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 export const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-export const react_url = "http://localhost:5173"
+export const react_url = "https://poly-commissions-hl1dg7hx4-slim-e24e.vercel.app"//"http://localhost:5173"
