@@ -1,14 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { supabase } from "./supabase";
 
-import {API_URL} from "./constants"
+//import {API_URL} from "./constants"
 
-type LoginResponse = {
-  error?: string;
-  user?: {
-    email?: string | null;
-  };
-};
+// type LoginResponse = {
+//   error?: string;
+//   user?: {
+//     email?: string | null;
+//   };
+// };
 
 export default function LoginForm() {
   const [error, setError] = useState("");

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { UserName } from "./services/userData";
 import ChatForm from "./ChatForm";
+import BarterOfferForm from "./BarterOfferForm";
 
 import {useAuth} from "./SessionContext";
 import {API_URL} from "./constants"
@@ -61,6 +62,9 @@ export default function SinglePost(props: any) {
         post_id={post?.id}
         onChatCreate={() => setRefreshKey((key) => key + 1)}
       />
+      {post && user && post.user_id !== user.id && (
+        <BarterOfferForm postId={post.id} postTitle={post.title} />
+      )}
       <section className="paypal">
         <Checkout />
       </section>

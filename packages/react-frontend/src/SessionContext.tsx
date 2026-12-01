@@ -9,7 +9,7 @@ import {
 import "./App.css";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
-import {API_URL} from "./constants"
+//import {API_URL} from "./constants"
 
 type AuthContextValue = {
   session: Session | undefined;
@@ -25,9 +25,9 @@ export function AuthProvider({
 }: {
   children: ReactNode;
 }) {
-  type SessionResponse = { session: Session };
+  //type SessionResponse = { session: Session };
 
-  const url = `${API_URL}/auth/`;
+  //const url = `${API_URL}/auth/`;
   const [session, setSession] = useState<Session>();
 
   useEffect(() => {
