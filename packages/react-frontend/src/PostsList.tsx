@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import BarterOfferForm from "./BarterOfferForm";
 import { useAuth } from "./SessionContext";
+// import Checkout from "./paypal";
+import { API_URL } from "./constants"
 
 type Post = {
   id: string;
@@ -17,7 +19,7 @@ export default function PostsList(props: any) {
   const user_id = props.user_id;
   const refreshKey = props.refreshKey;
   // url variable in case we go #public
-  let API_URL = "http://localhost:8000";
+  // let API_URL = "http://localhost:8000";
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [error, setError] = useState<string>("");
@@ -78,7 +80,7 @@ export default function PostsList(props: any) {
                   <BarterOfferForm postId={post.id} postTitle={post.title} />
                   )}
                 <a
-                  href={`http://localhost:5173/posts/${post.id}`}>
+                  href={`/posts/${post.id}`}>
                   View More
                 </a>
               </div>

@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build --workspace react-frontend",
+  "outputDirectory": "packages/react-frontend/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ]
+}
