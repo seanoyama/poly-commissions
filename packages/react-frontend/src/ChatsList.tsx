@@ -3,6 +3,8 @@ import "./App.css";
 import { useAuth } from "./SessionContext";
 import {UserName} from "./services/userData";
 
+import {API_URL} from "./constants"
+
 type Chat = {
   id: string;
   user_one: string;
@@ -15,12 +17,13 @@ export default function ChatsList(props: any) {
   const chat_id = props.chat_id;
   const refreshKey = props.refreshKey;
   // url variable in case we go #public
-  let API_URL = "http://localhost:8000";
-  let url = `${API_URL}/chats`;
-    console.log(user);
-    if (user) {
-      url += `?user=${encodeURIComponent(user?.id)}`;
-    }
+  // let API_URL = "http://localhost:8000";
+  if (!session || !user)
+    return <div>Please log in to view your messages.</div>;
+  let url = `${API_URL}/chats?user=${encodeURIComponent(user?.id)}`;
+    // if (user) {
+    //   url += `?user=${encodeURIComponent(user?.id)}`;
+    // }
     console.log(url);
   
   const [chats, setChats] = useState<Chat[]>([]);
@@ -29,7 +32,6 @@ export default function ChatsList(props: any) {
 
   useEffect(() => {
     
-
     setLoading(true);
     setError("");
 
@@ -51,8 +53,7 @@ export default function ChatsList(props: any) {
       });
   }, [chat_id, refreshKey]);
 
-  if (!session || !user)
-    return <div>Please log in to view your messages.</div>;
+  
 
   return (
     <div>
@@ -66,7 +67,7 @@ export default function ChatsList(props: any) {
         {chats.map((chat) => (
           <div>
             <a
-              href={`http://localhost:5173/messages/${chat.id}`}>
+              href={`/messages/${chat.id}`}>
               Chat with <UserName uuid={chat.user_one}/> and <UserName uuid={chat.user_two}/> <br></br>
             </a>
             <br></br>

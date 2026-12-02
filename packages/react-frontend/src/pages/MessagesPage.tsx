@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import MessagesList from "../MessagesList";
 import MessageForm from "../MessageForm";
 import { useAuth } from "../SessionContext";
+import BarterRequestsList from "../BarterRequestsList";
 
 export default function MessagesPage() {
   const { user } = useAuth();
@@ -14,6 +15,7 @@ export default function MessagesPage() {
     <div className="main">
       <h1>Messages</h1>
       <MessagesList chat_id={chat_id} refreshKey={refreshKey} />
+      <BarterRequestsList chatId={chat_id}/>
       <MessageForm
         chat_id={chat_id}
         user_id={user?.id}

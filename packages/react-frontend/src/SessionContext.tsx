@@ -8,6 +8,8 @@ import {
 
 import "./App.css";
 import type { Session, User } from "@supabase/supabase-js";
+import { supabase } from "./supabase";
+//import {API_URL} from "./constants"
 
 type AuthContextValue = {
   session: Session | undefined;
@@ -23,25 +25,21 @@ export function AuthProvider({
 }: {
   children: ReactNode;
 }) {
-  type SessionResponse = { session: Session };
+  //type SessionResponse = { session: Session };
 
-  const url = "http://localhost:8000/auth/";
+  //const url = `${API_URL}/auth/`;
   const [session, setSession] = useState<Session>();
-  useEffect(() => {
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Could not load user");
-        }
 
-        return response.json() as Promise<SessionResponse>;
-      })
-      .then((data) => {
-        setSession(data.session);
-      })
-      .catch((err: Error) => {
-        console.log(err);
-      });
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session ?? undefined);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (_event, session) => setSession(session ?? undefined)
+    );
+
+    return () => subscription.unsubscribe();
   }, []);
   return (
     <AuthContext.Provider

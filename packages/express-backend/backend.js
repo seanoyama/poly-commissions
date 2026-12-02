@@ -14,6 +14,7 @@ import postRouter from "./routes/posts.js";
 import authRouter from "./routes/auth.js";
 import messagesRouter from "./routes/messages.js";
 import chatsRouter from "./routes/chats.js";
+import exchangeRequestsRouter from "./routes/exchangeRequests.js";
 
 const app = express();
 const port = 8000;
@@ -26,6 +27,7 @@ app.use("/posts", postRouter);
 app.use("/auth", authRouter);
 app.use("/messages", messagesRouter);
 app.use("/chats", chatsRouter);
+app.use("/exchange-requests", exchangeRequestsRouter);
 
 const client = new Client({
   clientCredentialsAuthCredentials: {
