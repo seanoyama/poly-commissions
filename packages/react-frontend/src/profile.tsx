@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import PostsList from "./PostsList";
-import { API_URL } from "./constants"
+import { supabase } from "./supabase";
 
 export default function Profile() {
   type User = {
@@ -14,28 +14,27 @@ export default function Profile() {
   };
 
   const { uuid } = useParams();
-  // make urls by concatenating with user id
-
-  const url = `${API_URL}/users/${uuid}`;
-  // const postsUrl =
-    // "http://localhost:8000/posts?user_id=" + uuid;
   const [user, getUser] = useState<User>();
   useEffect(() => {
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Could not load user");
-        }
-
-        return response.json() as Promise<User>;
-      })
-      .then((data) => {
-        getUser(data);
-      })
-      .catch((err: Error) => {
-        console.log(err);
-      });
-  }, []);
+    let active = true;
+    const loadUser = async () => {
+      if (!uuid) return;
+      const { data, error } = await supabase
+        .from("users")
+        .select("*")
+        .eq("id", uuid)
+        .maybeSingle();
+      if (error) {
+        console.error("Could not load profile:", error);
+        return;
+      }
+      if (active) getUser(data ? (data as User) : undefined);
+    };
+    void loadUser();
+    return () => {
+      active = false;
+    };
+  }, [uuid]);
   return (
     <>
       <h1>Profile</h1>

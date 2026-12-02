@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import MessagesList from "../MessagesList";
 import MessageForm from "../MessageForm";
-import { useAuth } from "../SessionContext";
+import { useAuth } from "../useAuth";
 
 export default function MessagesPage() {
   const { user } = useAuth();

@@ -1,4 +1,4 @@
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./useAuth";
 // import {react_url} from "./constants"
 
 export default function Sidebar() {

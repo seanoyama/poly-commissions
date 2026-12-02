@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { UserName } from "./services/userData";
 import ChatForm from "./ChatForm";
 
-import {useAuth} from "./SessionContext";
-import {API_URL} from "./constants"
+import { useAuth } from "./useAuth";
+import { supabase } from "./supabase";
 import Checkout from "./paypal";
 
 // consider having a script that just has a bunch of types we use
@@ -17,33 +17,37 @@ type Post = {
   images: string;
 };
 
-export default function SinglePost(props: any) {
-  const id = props.id.uuid;
+type SinglePostProps = {
+  id: { uuid?: string };
+};
+
+export default function SinglePost({ id: routeParams }: SinglePostProps) {
+  const id = routeParams.uuid;
   const [refreshKey, setRefreshKey] = useState(0);
 
   const { user } = useAuth();
 
-  // make urls by concatenating with post id
-  const url = `${API_URL}/posts/${id}`;
-  console.log(url);
   const [post, getPost] = useState<Post>();
   useEffect(() => {
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Could not load post");
-        }
-
-        return response.json() as Promise<Post>;
-      })
-      .then((data) => {
-        getPost(data);
-      })
-      .catch((err: Error) => {
-        console.log(err);
-      });
-  }, [refreshKey]);
-  console.log(post?.images[0]);
+    let active = true;
+    const loadPost = async () => {
+      if (!id) return;
+      const { data, error } = await supabase
+        .from("posts")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+      if (error) {
+        console.error("Could not load post:", error);
+        return;
+      }
+      if (active) getPost(data ? (data as Post) : undefined);
+    };
+    void loadPost();
+    return () => {
+      active = false;
+    };
+  }, [id, refreshKey]);
   return (
     <>
       <h1>Post: {post?.title}</h1>

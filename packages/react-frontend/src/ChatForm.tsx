@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import {API_URL} from "./constants";
+import { supabase } from "./supabase";
 type Chat = {
   id: string;
   user_one: string;
@@ -16,8 +16,6 @@ type ChatFormProps = {
   post_id?: string;
   onChatCreate: () => void;
 };
-
-const url = `${API_URL}/chats`;
 
 export default function ChatForm({
   user_one,
@@ -42,17 +40,8 @@ export default function ChatForm({
 
         setIsSubmitting(true);
         try {
-        const response = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(chat)
-        });
-
-        if (!response.ok) {
-            const details = await response.text();
-            throw new Error(details || "Unable to create chat.");
-        }
-
+        const { error } = await supabase.from("chats").insert(chat);
+        if (error) throw error;
 
         onChatCreate();
         } catch (err) {

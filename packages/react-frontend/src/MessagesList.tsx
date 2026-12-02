@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import {UserName} from "./services/userData";
 import {DateWithTime} from "./services/dateConverter";
-import {API_URL} from "./constants"
+import { supabase } from "./supabase";
 
 type Message = {
   id: string;
@@ -14,41 +14,49 @@ type Message = {
   created_at: string;
 };
 
-export default function MessagesList(props: any) {
-  const chat_id = props.chat_id;
-  const refreshKey = props.refreshKey;
-  // url variable in case we go #public
-  // let API_URL = "http://localhost:8000";
+type MessagesListProps = {
+  chat_id?: string;
+  refreshKey?: number;
+};
+
+export default function MessagesList({
+  chat_id,
+  refreshKey
+}: MessagesListProps) {
   
   const [messages, setMessages] = useState<Message[]>([]);
   const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let url = `${API_URL}/messages`;
-    if (chat_id) {
-      url += "?chat_id="+chat_id;
-    }
+    let active = true;
 
-    setLoading(true);
-    setError("");
+    const loadMessages = async () => {
+      try {
+        let query = supabase.from("messages").select("*");
+        if (chat_id) query = query.eq("chat_id", chat_id);
 
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Could not load messages");
+        const { data, error } = await query;
+        if (error) throw error;
+        if (active) {
+          setMessages(data as Message[]);
+          setError("");
         }
-        return response.json() as Promise<Message[]>;
-      })
-      .then((data) => {
-        setMessages(data);
-      })
-      .catch((err: Error) => {
-        setError(err.message);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error ? err.message : "Could not load messages."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    void loadMessages();
+    return () => {
+      active = false;
+    };
   }, [chat_id, refreshKey]);
 
   return (

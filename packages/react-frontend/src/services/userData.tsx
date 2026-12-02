@@ -1,37 +1,34 @@
 import "../App.css";
 import { useEffect, useState } from "react";
+import { supabase } from "../supabase";
 
-type User = {
-    id: string;
-    name: string;
-    email: string;
-    phone: string;
-    on_campus: boolean;
-    created_at: string;
-  }
+type UserNameRecord = {
+  id: string;
+  name: string;
+};
 
-
-export function UserName(props: any){
-    const uuid = props.uuid;
-
-  // make urls by concatenating with user id
-  const url = "http://localhost:8000/users/"+(uuid);
-  const [user, getUser] = useState<User>();
+export function UserName({ uuid }: { uuid?: string | number }) {
+  const [user, getUser] = useState<UserNameRecord>();
   useEffect(() => {
-      fetch(url)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error("Could not load user");
-          }
-          return response.json() as Promise<User>;
-        })
-        .then((data) => {
-          getUser(data);
-        })
-        .catch((err: Error) => {
-          console.log(err);
-        });
-    }, [uuid]);
+    let active = true;
+    const loadUser = async () => {
+      if (!uuid) return;
+      const { data, error } = await supabase
+        .from("users")
+        .select("id, name")
+        .eq("id", uuid)
+        .maybeSingle();
+      if (error) {
+        console.error("Could not load user name:", error);
+        return;
+      }
+      if (active) getUser(data ? (data as UserNameRecord) : undefined);
+    };
+    void loadUser();
+    return () => {
+      active = false;
+    };
+  }, [uuid]);
 
   return <>
   {user?.name}

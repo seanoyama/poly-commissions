@@ -3,7 +3,14 @@ import {
   PayPalScriptProvider,
   PayPalButtons
 } from "@paypal/react-paypal-js";
-import {API_URL} from "./constants";
+import { paymentsApiUrl } from "./constants";
+
+function getPaymentsApiUrl() {
+  if (!paymentsApiUrl) {
+    throw new Error("VITE_PAYMENTS_API_URL must be configured for PayPal.");
+  }
+  return paymentsApiUrl.replace(/\/+$/, "");
+}
 
 export default function Checkout() {
   const [message, setMessage] = useState("");
@@ -17,7 +24,7 @@ export default function Checkout() {
   // Calls Express backend to create the PayPal order
   const handleCreateOrder = async () => {
     const response = await fetch(
-      `${API_URL}/api/orders`,
+      `${getPaymentsApiUrl()}/api/orders`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -37,7 +44,7 @@ export default function Checkout() {
   // Calls Express backend to finalize payment after buyer approves
   const handleApprove = async (data: { orderID: unknown }) => {
     const response = await fetch(
-      `http://localhost:8000/api/orders/${data.orderID}/capture`,
+      `${getPaymentsApiUrl()}/api/orders/${data.orderID}/capture`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" }

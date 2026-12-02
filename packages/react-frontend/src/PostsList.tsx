@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 // import Checkout from "./paypal";
-import { API_URL } from "./constants"
+import { supabase } from "./supabase";
 
 type Post = {
   id: string;
@@ -11,41 +11,46 @@ type Post = {
   location: string;
   images: string;
 };
-export default function PostsList(props: any) {
-  const user_id = props.user_id;
-  const refreshKey = props.refreshKey;
-  // url variable in case we go #public
-  // let API_URL = "http://localhost:8000";
+type PostsListProps = {
+  user_id?: string;
+  refreshKey?: number;
+};
+
+export default function PostsList({ user_id, refreshKey }: PostsListProps) {
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let url = `${API_URL}/posts`;
-    if (user_id) {
-      url += `?user_id=${encodeURIComponent(user_id)}`;
-    }
+    let active = true;
 
-    setLoading(true);
-    setError("");
+    const loadPosts = async () => {
+      try {
+        let query = supabase.from("posts").select("*");
+        if (user_id) query = query.eq("user_id", user_id);
 
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Could not load posts");
+        const { data, error } = await query;
+        if (error) throw error;
+        if (active) {
+          setPosts(data as Post[]);
+          setError("");
         }
-        return response.json() as Promise<Post[]>;
-      })
-      .then((data) => {
-        setPosts(data);
-      })
-      .catch((err: Error) => {
-        setError(err.message);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error ? err.message : "Could not load posts."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    void loadPosts();
+    return () => {
+      active = false;
+    };
   }, [user_id, refreshKey]);
 
   return (

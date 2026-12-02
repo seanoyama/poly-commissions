@@ -3,10 +3,8 @@ import { useState } from "react";
 import PostsList from "./PostsList";
 import PhotoUpload from "./photoUpload";
 //import PayPal from "../paypal.";
-
-import {API_URL} from "./constants"
-// const API_URL =
-//   import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+import { useAuth } from "./useAuth";
+import { supabase } from "./supabase";
 
 const CATEGORIES = [
   "Furniture",
@@ -17,6 +15,7 @@ const CATEGORIES = [
 ];
 
 export default function Posts() {
+  const { user } = useAuth();
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
   const [category, setCategory] = useState("");
@@ -38,28 +37,23 @@ export default function Posts() {
       setError("Please upload a photo first.");
       return;
     }
+    if (!user) {
+      setError("Please log in to create a listing.");
+      return;
+    }
 
     setSubmitting(true);
 
     try {
-      const response = await fetch(`${API_URL}/posts`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title,
-          price: Number(price),
-          category,
-          location,
-          image
-        })
+      const { error } = await supabase.from("posts").insert({
+        title,
+        price: Number(price),
+        category,
+        location,
+        image,
+        user_id: user.id
       });
-
-      if (!response.ok) {
-        const data = await response.json().catch(() => null);
-        throw new Error(
-          data?.detail ?? "Could not create listing."
-        );
-      }
+      if (error) throw error;
 
       setTitle("");
       setPrice("");

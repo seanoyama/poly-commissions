@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import {API_URL} from "./constants"
+import { supabase } from "./supabase";
 type Message = {
   id: string;
   chat_id: string;
@@ -17,8 +17,6 @@ type MessageFormProps = {
   user_id?: string;
   onMessageSent: () => void;
 };
-
-const url = `${API_URL}/messages`;
 
 export default function MessageForm({
   chat_id,
@@ -46,16 +44,8 @@ export default function MessageForm({
 
     setIsSubmitting(true);
     try {
-      const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(message)
-      });
-
-      if (!response.ok) {
-        const details = await response.text();
-        throw new Error(details || "Unable to send message.");
-      }
+      const { error } = await supabase.from("messages").insert(message);
+      if (error) throw error;
 
       setBody("");
       onMessageSent();

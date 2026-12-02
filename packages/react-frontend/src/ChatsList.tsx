@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./useAuth";
 import {UserName} from "./services/userData";
-
-import {API_URL} from "./constants"
+import { supabase } from "./supabase";
 
 type Chat = {
   id: string;
@@ -12,48 +11,51 @@ type Chat = {
   post_id: string;
   created_at: string;
 };
-export default function ChatsList(props: any) {
+type ChatsListProps = {
+  chat_id?: string;
+  refreshKey?: number;
+};
+
+export default function ChatsList({ chat_id, refreshKey }: ChatsListProps) {
   const { session, user } = useAuth();
-  const chat_id = props.chat_id;
-  const refreshKey = props.refreshKey;
-  // url variable in case we go #public
-  // let API_URL = "http://localhost:8000";
-  if (!session || !user)
-    return <div>Please log in to view your messages.</div>;
-  let url = `${API_URL}/chats?user=${encodeURIComponent(user?.id)}`;
-    // if (user) {
-    //   url += `?user=${encodeURIComponent(user?.id)}`;
-    // }
-    console.log(url);
-  
   const [chats, setChats] = useState<Chat[]>([]);
   const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    
-    setLoading(true);
-    setError("");
+    let active = true;
 
-    fetch(url)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Could not load chats");
+    const loadChats = async () => {
+      try {
+        if (!user) return;
+        const { data, error } = await supabase
+          .from("chats")
+          .select("*")
+          .or(`user_one.eq.${user.id},user_two.eq.${user.id}`);
+        if (error) throw error;
+        if (active) {
+          setChats(data as Chat[]);
+          setError("");
         }
-        return response.json() as Promise<Chat[]>;
-      })
-      .then((data) => {
-        setChats(data);
-      })
-      .catch((err: Error) => {
-        setError(err.message);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, [chat_id, refreshKey]);
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error ? err.message : "Could not load chats."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
 
-  
+    void loadChats();
+    return () => {
+      active = false;
+    };
+  }, [user, chat_id, refreshKey]);
+
+  if (!session || !user)
+    return <div>Please log in to view your messages.</div>;
 
   return (
     <div>

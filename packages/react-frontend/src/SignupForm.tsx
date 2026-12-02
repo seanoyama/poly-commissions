@@ -1,14 +1,6 @@
 import { useState, type FormEvent } from "react";
-
-import {API_URL} from "./constants"
+import { supabase } from "./supabase";
 const CAL_POLY_EMAIL = /^[^\s@]+@calpoly\.edu$/i;
-
-type SignupResponse = {
-  error?: string;
-  id?: string;
-  email?: string;
-  name?: string;
-};
 
 export default function SignupForm() {
   const [error, setError] = useState("");
@@ -27,6 +19,7 @@ export default function SignupForm() {
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
     const password = String(formData.get("password") ?? "");
+    const form = event.currentTarget;
 
     if (!CAL_POLY_EMAIL.test(email)) {
       setError("Please use your @calpoly.edu email address.");
@@ -35,21 +28,20 @@ export default function SignupForm() {
     }
 
     try {
-      const response = await fetch(`${API_URL}/users`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password })
+      const { data, error } = await supabase.auth.signUp({
+        email: email.toLowerCase(),
+        password,
+        options: { data: { name } }
       });
-      const result = (await response.json()) as SignupResponse;
+      if (error) throw error;
+      if (!data.user) throw new Error("Unable to create your account.");
 
-      if (!response.ok) {
-        throw new Error(
-          result.error ?? "Unable to create your account."
-        );
-      }
-
-      setMessage(`Account created for ${result.name ?? name}.`);
-      event.currentTarget.reset();
+      setMessage(
+        data.session
+          ? `Account created for ${name}.`
+          : "Account created. Check your email to confirm your account."
+      );
+      form.reset();
     } catch (err) {
       setError(
         err instanceof Error
