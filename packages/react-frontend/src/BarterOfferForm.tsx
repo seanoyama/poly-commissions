@@ -1,8 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "./SessionContext";
 import { supabase } from "./supabase";
+import { API_URL } from "./constants";
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+// const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 type OwnPost = { id: string; title: string };
 const isUuid = (value: string) =>
