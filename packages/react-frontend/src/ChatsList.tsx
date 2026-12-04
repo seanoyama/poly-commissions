@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import { useAuth } from "./SessionContext";
-import {UserName} from "./services/userData";
+import { UserName } from "./services/userData";
 
-import {API_URL} from "./constants"
+import { API_URL } from "./constants";
 
 type Chat = {
   id: string;
@@ -21,17 +21,16 @@ export default function ChatsList(props: any) {
   if (!session || !user)
     return <div>Please log in to view your messages.</div>;
   let url = `${API_URL}/chats?user=${encodeURIComponent(user?.id)}`;
-    // if (user) {
-    //   url += `?user=${encodeURIComponent(user?.id)}`;
-    // }
-    console.log(url);
-  
+  // if (user) {
+  //   url += `?user=${encodeURIComponent(user?.id)}`;
+  // }
+  console.log(url);
+
   const [chats, setChats] = useState<Chat[]>([]);
   const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    
     setLoading(true);
     setError("");
 
@@ -53,8 +52,6 @@ export default function ChatsList(props: any) {
       });
   }, [chat_id, refreshKey]);
 
-  
-
   return (
     <div>
       {error && <p className="error-message">{error}</p>}
@@ -63,15 +60,14 @@ export default function ChatsList(props: any) {
         <p>No chats yet.</p>
       )}
 
-      <section className="posts-list-grid">
+      <section className="chat-sidebar">
         {chats.map((chat) => (
-          <div>
-            <a
-              href={`/messages/${chat.id}`}>
-              Chat with <UserName uuid={chat.user_one}/> and <UserName uuid={chat.user_two}/> <br></br>
+          <section key={chat.id} className="chat-options">
+            <a href={`/messages/${chat.id}`}>
+              Chat with <UserName uuid={chat.user_one} /> and{" "}
+              <UserName uuid={chat.user_two} />
             </a>
-            <br></br>
-          </div>
+          </section>
         ))}
       </section>
     </div>

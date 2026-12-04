@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 // import Checkout from "./paypal";
-import { API_URL } from "./constants"
+
+import { API_URL } from "./constants";
 
 type Post = {
   id: string;
+
   title: string;
   price: number;
   category: string;
   location: string;
   images: string;
 };
+
 export default function PostsList(props: any) {
   const user_id = props.user_id;
   const refreshKey = props.refreshKey;
@@ -49,17 +52,17 @@ export default function PostsList(props: any) {
   }, [user_id, refreshKey]);
 
   return (
-    <section className="posts-lists">
-      {error && <p className="error-message">{error}</p>}
-      {loading && posts.length === 0 && <p>Loading...</p>}
-      {!loading && !error && posts.length === 0 && (
-        <p>No posts yet.</p>
-      )}
+    <section className="posts">
+      <section className="posts-lists">
+        {error && <p className="error-message">{error}</p>}
+        {loading && posts.length === 0 && <p>Loading...</p>}
+        {!loading && !error && posts.length === 0 && (
+          <p>No posts yet.</p>
+        )}
 
-      <section className="posts-list-grid">
-        {posts.map((post) => (
-          <div>
-            <article className="posts-list-card" key={post.id}>
+        <section className="posts-list-grid">
+          {posts.map((post) => (
+            <section className="posts-list-card" key={post.id}>
               <img
                 className="posts-list-image"
                 src={post.images[0]}
@@ -72,15 +75,11 @@ export default function PostsList(props: any) {
                 <p className="posts-list-details">
                   {post.category} · {post.location}
                 </p>
-                <a
-                  href={`/posts/${post.id}`}>
-                  View More
-                </a>
               </div>
-            </article>
-            <br></br>
-          </div>
-        ))}
+              <a href={`/posts/${post.id}`}>View More</a>
+            </section>
+          ))}
+        </section>
       </section>
     </section>
   );

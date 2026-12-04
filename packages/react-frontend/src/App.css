@@ -60,11 +60,6 @@
   text-decoration: underline;
 }
 
-/*sidebar*/
-
-.sidebar {
-}
-
 .hero {
   position: relative;
 
@@ -209,22 +204,6 @@
   }
 }
 
-.posts {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
-  gap: 20px 40px;
-  align-items: start;
-
-  width: auto;
-  max-width: 1000px;
-  margin-bottom: 20px;
-  padding: 28px;
-
-  border: 2px solid black;
-  border-radius: 12px;
-  background-color: white;
-}
-
 .ticks {
   position: relative;
   width: 100%;
@@ -244,17 +223,6 @@
   &::after {
     right: 0;
     border-right-color: var(--border);
-  }
-
-  .posts-list {
-    width: min(1100px, 100%);
-    padding: 32px;
-    box-sizing: border-box;
-  }
-
-  article.posts-list-card {
-    color: #E9D467;
-    font-family: "consolas", sans-serif;
   }
 
   .posts-list-header {
@@ -333,6 +301,12 @@
     font-size: 15px;
     font-weight: 600;
     margin-bottom: 6px;
+  }
+
+  .post-page-image {
+    max-width: 15%;
+    max-height: 15%;
+    display: flex;
   }
 
   .post-details {
