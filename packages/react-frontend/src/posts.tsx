@@ -5,9 +5,13 @@ import PostsList from "./PostsList";
 import PhotoUpload from "./photoUpload";
 //import PayPal from "../paypal.";
 
+<<<<<<< HEAD
 import { API_URL } from "./constants";
 // const API_URL =
 //   import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+=======
+import {API_URL} from "./constants"
+>>>>>>> e85936eb9196fd0dc871feb6968a7475619c4900
 
 const CATEGORIES = [
   "Furniture",

@@ -22,4 +22,4 @@ export default function RoutesFE() {
       <Route path="/signup" element={<SignupPage />} />
     </Routes>
   );
-} 
+}

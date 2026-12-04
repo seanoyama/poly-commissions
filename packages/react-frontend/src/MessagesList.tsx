@@ -19,8 +19,6 @@ type Message = {
 export default function MessagesList(props: any) {
   const chat_id = props.chat_id;
   const refreshKey = props.refreshKey;
-  // url variable in case we go #public
-  // let API_URL = "http://localhost:8000";
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [error, setError] = useState<string>("");
