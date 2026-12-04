@@ -3,8 +3,8 @@ import { UserName } from "./services/userData";
 import ChatForm from "./ChatForm";
 import BarterOfferForm from "./BarterOfferForm";
 
-import {useAuth} from "./SessionContext";
-import {API_URL} from "./constants"
+import { useAuth } from "./SessionContext";
+import { API_URL } from "./constants";
 import Checkout from "./paypal";
 
 // consider having a script that just has a bunch of types we use
@@ -49,7 +49,9 @@ export default function SinglePost(props: any) {
     <>
       <h1>Post: {post?.title}</h1>
       <h2>{post?.category}</h2>
-      <img src={post?.images[0]}></img>
+      <section className="post-page-image">
+        <img src={post?.images[0]}></img>
+      </section>
       <p>Price: {post?.price}</p>
 
       <p>

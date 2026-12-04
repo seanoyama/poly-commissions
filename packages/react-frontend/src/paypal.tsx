@@ -37,7 +37,7 @@ export default function Checkout() {
   // Calls Express backend to finalize payment after buyer approves
   const handleApprove = async (data: { orderID: unknown }) => {
     const response = await fetch(
-      `http://localhost:8000/api/orders/${data.orderID}/capture`,
+      `${API_URL}/${data.orderID}/capture`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" }

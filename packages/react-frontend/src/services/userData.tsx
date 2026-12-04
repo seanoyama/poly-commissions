@@ -1,5 +1,6 @@
 import "../App.css";
 import { useEffect, useState } from "react";
+import { API_URL } from "../constants";
 
 type User = {
     id: string;
@@ -15,7 +16,7 @@ export function UserName(props: any){
     const uuid = props.uuid;
 
   // make urls by concatenating with user id
-  const url = "http://localhost:8000/users/"+(uuid);
+  const url = `${API_URL}/users/${uuid}`;
   const [user, getUser] = useState<User>();
   useEffect(() => {
       fetch(url)
