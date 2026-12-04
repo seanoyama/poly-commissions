@@ -24,6 +24,6 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
       - run: npm ci
+      - run: npm run -w react-frontend lint
       - run: npm run -w react-frontend build
-      - run: npm run -w react-frontend dev
       - run: npm test
