@@ -3,10 +3,12 @@ import "./App.css";
 import BarterOfferForm from "./BarterOfferForm";
 import { useAuth } from "./SessionContext";
 // import Checkout from "./paypal";
-import { API_URL } from "./constants"
+
+import { API_URL } from "./constants";
 
 type Post = {
   id: string;
+
   title: string;
   price: number;
   category: string;
@@ -14,6 +16,7 @@ type Post = {
   images: string;
   user_id: string;
 };
+
 export default function PostsList(props: any) {
   const { user } = useAuth();
   const user_id = props.user_id;
@@ -51,17 +54,17 @@ export default function PostsList(props: any) {
   }, [user_id, refreshKey]);
 
   return (
-    <section className="posts-lists">
-      {error && <p className="error-message">{error}</p>}
-      {loading && posts.length === 0 && <p>Loading...</p>}
-      {!loading && !error && posts.length === 0 && (
-        <p>No posts yet.</p>
-      )}
+    <section className="posts">
+      <section className="posts-lists">
+        {error && <p className="error-message">{error}</p>}
+        {loading && posts.length === 0 && <p>Loading...</p>}
+        {!loading && !error && posts.length === 0 && (
+          <p>No posts yet.</p>
+        )}
 
-      <section className="posts-list-grid">
-        {posts.map((post) => (
-          <div>
-            <article className="posts-list-card" key={post.id}>
+        <section className="posts-list-grid">
+          {posts.map((post) => (
+            <section className="posts-list-card" key={post.id}>
               <img
                 className="posts-list-image"
                 src={post.images[0]}
@@ -74,18 +77,18 @@ export default function PostsList(props: any) {
                 <p className="posts-list-details">
                   {post.category} · {post.location}
                 </p>
-                  {user && post.user_id !== user.id && (
-                  <BarterOfferForm postId={post.id} postTitle={post.title} />
-                  )}
-                <a
-                  href={`/posts/${post.id}`}>
-                  View More
-                </a>
+                {user && post.user_id !== user.id && (
+                  <BarterOfferForm
+                    postId={post.id}
+                    postTitle={post.title}
+                  />
+                )}
+                <a href={`/posts/${post.id}`}>View More</a>
               </div>
-            </article>
-            <br></br>
-          </div>
-        ))}
+              <a href={`/posts/${post.id}`}>View More</a>
+            </section>
+          ))}
+        </section>
       </section>
     </section>
   );

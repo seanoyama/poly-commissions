@@ -10,7 +10,7 @@
     "unit-test": "node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --roots ./unit-tests",
     "dev": "npx nodemon backend.js",
     "start": "node backend.js",
-    "build": "rm -rf dist && npx tsc -b && echo Done!"
+    "build": "echo 'No build needed' "
   },
   "dependencies": {
     "@paypal/paypal-server-sdk": "^2.5.0",

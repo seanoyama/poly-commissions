@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import {UserName} from "./services/userData";
-import {DateWithTime} from "./services/dateConverter";
-import {API_URL} from "./constants"
+
+import { UserName } from "./services/userData";
+import { DateWithTime } from "./services/dateConverter";
+import { API_URL } from "./constants";
 
 type Message = {
   id: string;
   chat_id: string;
+
   user_id: number;
   body: string;
   images: string;
@@ -17,7 +19,7 @@ type Message = {
 export default function MessagesList(props: any) {
   const chat_id = props.chat_id;
   const refreshKey = props.refreshKey;
-  
+
   const [messages, setMessages] = useState<Message[]>([]);
   const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -25,7 +27,7 @@ export default function MessagesList(props: any) {
   useEffect(() => {
     let url = `${API_URL}/messages`;
     if (chat_id) {
-      url += "?chat_id="+chat_id;
+      url += "?chat_id=" + chat_id;
     }
 
     setLoading(true);
@@ -50,26 +52,28 @@ export default function MessagesList(props: any) {
   }, [chat_id, refreshKey]);
 
   return (
-    <div>
+    <section className="messages">
       {error && <p className="error-message">{error}</p>}
       {loading && messages.length === 0 && <p>Loading...</p>}
       {!loading && !error && messages.length === 0 && (
         <p>No messages yet.</p>
       )}
 
-      <section className="posts-list-grid">
+      <section className="message-list">
         {messages.map((message) => (
-          <div>
-            <DateWithTime iso_string={(message.created_at)}/> <br></br>
-            <UserName uuid={(message.user_id)} /> :
-            <br></br>
-             {message.body}
-          <br></br>
-          <br></br>
+          <div key={message.id} className="message-card">
+            <div className="message-header">
+              <span className="message-author">
+                <UserName uuid={message.user_id} />
+              </span>
+              <span className="message-timestamp">
+                <DateWithTime iso_string={message.created_at} />
+              </span>
+            </div>
+            <div className="message-body">{message.body}</div>
           </div>
-                    
         ))}
       </section>
-    </div>
+    </section>
   );
 }
