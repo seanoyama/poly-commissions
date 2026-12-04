@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "./SessionContext";
 import { supabase } from "./supabase";
+import {API_URL} from "./constants";
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 type Request = {
   id: string;

@@ -16,8 +16,7 @@ export default function ChatsList(props: any) {
   const { session, user } = useAuth();
   const chat_id = props.chat_id;
   const refreshKey = props.refreshKey;
-  // url variable in case we go #public
-  // let API_URL = "http://localhost:8000";
+
   if (!session || !user)
     return <div>Please log in to view your messages.</div>;
   let url = `${API_URL}/chats?user=${encodeURIComponent(user?.id)}`;

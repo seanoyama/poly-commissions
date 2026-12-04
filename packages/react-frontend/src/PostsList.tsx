@@ -18,8 +18,6 @@ export default function PostsList(props: any) {
   const { user } = useAuth();
   const user_id = props.user_id;
   const refreshKey = props.refreshKey;
-  // url variable in case we go #public
-  // let API_URL = "http://localhost:8000";
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [error, setError] = useState<string>("");
