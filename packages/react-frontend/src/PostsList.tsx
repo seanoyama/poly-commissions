@@ -83,7 +83,6 @@ export default function PostsList(props: any) {
                     postTitle={post.title}
                   />
                 )}
-                <a href={`/posts/${post.id}`}>View More</a>
               </div>
               <a href={`/posts/${post.id}`}>View More</a>
             </section>
