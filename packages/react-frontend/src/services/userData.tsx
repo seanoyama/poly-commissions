@@ -16,7 +16,7 @@ export function UserName(props: any){
     const uuid = props.uuid;
 
   // make urls by concatenating with user id
-  const url = `${API_URL}/${uuid}`;
+  const url = `${API_URL}/users/${uuid}`;
   const [user, getUser] = useState<User>();
   useEffect(() => {
       fetch(url)
