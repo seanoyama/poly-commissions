@@ -61,21 +61,21 @@ export default function BarterOfferForm({ postId, postTitle }: { postId: string;
   }
 
   return (
-    <details>
+    <details className="barter-offer">
       <summary>Propose a barter</summary>
-      <form onSubmit={submit}>
+      <form className="barter-offer-form" onSubmit={submit}>
         <p>Offer something for {postTitle}.</p>
-        <label><input type="radio" checked={offerKind === "post"} onChange={() => setOfferKind("post")} /> My PolyCommission</label>
-        <label><input type="radio" checked={offerKind === "off_app"} onChange={() => setOfferKind("off_app")} /> Something off-app</label>
+        <label className="barter-offer-choice"><input type="radio" checked={offerKind === "post"} onChange={() => setOfferKind("post")} /> My PolyCommission</label>
+        <label className="barter-offer-choice"><input type="radio" checked={offerKind === "off_app"} onChange={() => setOfferKind("off_app")} /> Something off-app</label>
         {offerKind === "post" ? (
-          <select value={offeredPostId} onChange={(event) => setOfferedPostId(event.target.value)} required>
+          <select aria-label="PolyCommission to offer" value={offeredPostId} onChange={(event) => setOfferedPostId(event.target.value)} required>
             <option value="">Choose a PolyCommission</option>
             {ownPosts.map((post) => <option key={post.id} value={post.id}>{post.title}</option>)}
           </select>
-        ) : <textarea value={offAppOffer} onChange={(event) => setOffAppOffer(event.target.value)} placeholder="Describe your offer" required />}
-        <textarea value={note} onChange={(event) => setNote(event.target.value)} placeholder="Optional note" />
+        ) : <textarea aria-label="Describe your offer" value={offAppOffer} onChange={(event) => setOffAppOffer(event.target.value)} placeholder="Describe your offer" required />}
+        <textarea aria-label="Optional note" value={note} onChange={(event) => setNote(event.target.value)} placeholder="Optional note" />
         <button type="submit">Send barter request</button>
-        {error && <p role="alert">{error}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
       </form>
     </details>
   );

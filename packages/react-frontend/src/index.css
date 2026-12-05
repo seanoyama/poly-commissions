@@ -519,6 +519,119 @@ input[type="date"]:focus {
   white-space: pre-wrap; /* Preserves user line breaks */
   word-break: break-word; /* Prevents long URLs from breaking layout */
 }
+
+/* Barter offers share the warm post palette and the message card layout. */
+.barter-requests {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 16px 16px;
+}
+
+.barter-requests h2 {
+  margin: 0 0 12px;
+  color: #1a1f36;
+  font-size: 1.1rem;
+}
+
+.barter-request-card {
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid #e0d49f;
+  border-radius: 12px;
+  background: #fdfaf0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  color: #2a2f45;
+  overflow-wrap: anywhere;
+}
+
+.barter-request-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.barter-request-heading { font-weight: 700; color: #1a1f36; }
+.barter-exchange a, .message-body a { color: #354682; font-weight: 600; }
+.barter-exchange a:hover, .message-body a:hover { color: #1d274d; }
+.barter-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f2e7b5;
+  color: #62510d;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.barter-status--accepted { background: #e6f4ea; color: #137333; }
+.barter-status--declined { background: #f4e9e8; color: #943b35; }
+
+.barter-exchange {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+}
+.barter-exchange p, .barter-note { margin: 0; line-height: 1.45; white-space: pre-wrap; }
+.barter-exchange p { padding: 10px 12px; border-radius: 8px; background: #fff; }
+.barter-exchange span, .barter-note span {
+  display: block;
+  margin-bottom: 3px;
+  color: #697386;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.barter-note { margin-top: 12px; }
+.barter-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.barter-actions button, .barter-offer-form button {
+  padding: 9px 16px;
+  border: 1px solid #4d5fa9;
+  border-radius: 8px;
+  background: #4d5fa9;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.barter-actions button:hover, .barter-offer-form button:hover { background: #354682; }
+.barter-actions .barter-button-secondary { background: transparent; color: #354682; }
+.barter-actions .barter-button-secondary:hover { background: #e9ecf7; }
+.barter-actions button:focus-visible, .barter-offer :focus-visible {
+  outline: 3px solid #4d5fa9;
+  outline-offset: 2px;
+}
+
+.barter-offer { margin-top: 12px; color: #1a1f36; }
+.posts-list-card:has(.barter-offer[open]) { max-height: none; }
+.barter-offer summary { cursor: pointer; color: #354682; font-weight: 700; }
+.barter-offer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #e0d49f;
+  border-radius: 10px;
+  background: #fdfaf0;
+}
+.barter-offer-form p { margin: 0; }
+.barter-offer-choice { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.barter-offer-choice input { accent-color: #4d5fa9; }
+.barter-offer-form select, .barter-offer-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  background: white;
+  color: #212529;
+  font: inherit;
+}
+.barter-offer-form textarea { min-height: 72px; resize: vertical; }
+.barter-offer-form .form-error { margin: 0; }
 .error-message {
   color: #d93025;
   background-color: #fce8e6;
