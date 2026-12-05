@@ -4,12 +4,13 @@ import "./App.css";
 import { UserName } from "./services/userData";
 import { DateWithTime } from "./services/dateConverter";
 import { API_URL } from "./constants";
+import type { BarterRequest } from "./BarterRequestsList";
 
 type Message = {
   id: string;
   chat_id: string;
 
-  user_id: number;
+  user_id: string;
   body: string;
   images: string;
   reply_to: string;
@@ -19,6 +20,17 @@ type Message = {
 export default function MessagesList(props: any) {
   const chat_id = props.chat_id;
   const refreshKey = props.refreshKey;
+  const barterRequests: BarterRequest[] = props.barterRequests ?? [];
+
+  function messageBody(message: Message) {
+    const matches = barterRequests.filter((request) =>
+      request.chat_id === chat_id && request.proposer_id === message.user_id && request.requested_post &&
+      message.body === `New barter request for ${request.requested_post.title}.`
+    );
+    const postIds = new Set(matches.map ( (request) => request.requested_post_id));
+    if (postIds.size !== 1 || !matches[0]?.requested_post) return message.body;
+    return <>New barter request for <a href={`/posts/${matches[0].requested_post_id}`}>{matches[0].requested_post.title}</a>.</>;
+  }
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [error, setError] = useState<string>("");
@@ -70,7 +82,7 @@ export default function MessagesList(props: any) {
                 <DateWithTime iso_string={message.created_at} />
               </span>
             </div>
-            <div className="message-body">{message.body}</div>
+            <div className="message-body">{messageBody(message)}</div>
           </div>
         ))}
       </section>
