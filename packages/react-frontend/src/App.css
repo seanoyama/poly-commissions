@@ -48,15 +48,27 @@
   list-style: none;
 }
 
-.navbar a {
+.navbar a,
+.navbar .nav-logout {
   color: white;
   font-weight: bold;
   text-decoration: none;
   letter-spacing: 2px;
 }
 
+.navbar .nav-logout {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 .navbar a:hover,
-.navbar a:focus-visible {
+.navbar a:focus-visible,
+.navbar .nav-logout:hover,
+.navbar .nav-logout:focus-visible {
   text-decoration: underline;
 }
 
