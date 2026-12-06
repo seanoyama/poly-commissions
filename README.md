@@ -30,10 +30,11 @@ using Supabase Auth.
     - "npm install -D vitest"
     - "npm install -D supertest"
     - "npm install --save-dev jest"
-    - "npm.cmd install -D -w react-frontend jest ts-jest
+    - "npm install -D -w react-frontend jest ts-jest
       @jest/globals"
+    - npm install --workspace react-frontend --save-dev @testing-library/react @testing-library/dom jest-environment-jsdom
   - Run backend tests with "npm run tests:run-backend"
-  - Run unit tests in both react-frontend folder and
+  - Run unit tests in both the react-frontend folder and
     express-backend folder with "npm run unit-test"
 
 - <u>End-to-End tests</u> utilize Playwright with Typescript and
