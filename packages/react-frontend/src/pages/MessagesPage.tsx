@@ -5,6 +5,7 @@ import MessagesList from "../MessagesList";
 import MessageForm from "../MessageForm";
 import { useAuth } from "../SessionContext";
 import BarterRequestsList, { type BarterRequest } from "../BarterRequestsList";
+import ChatsList from "../ChatsList";
 
 export default function MessagesPage() {
   const { user } = useAuth();
@@ -16,13 +17,22 @@ export default function MessagesPage() {
     <div className="main">
       <title>Messages | PolyCommissions</title>
       <h1>Messages</h1>
-      <MessagesList chat_id={chat_id} refreshKey={refreshKey} barterRequests={barterRequests} />
-      <BarterRequestsList key={chat_id} chatId={chat_id} onRequestsLoaded={setBarterRequests}/>
-      <MessageForm
+      <div className="chat-and-messages">
+        <ChatsList />
+        <div>
+          <MessagesList chat_id={chat_id} refreshKey={refreshKey} barterRequests={barterRequests} />
+          <MessageForm
         chat_id={chat_id}
         user_id={user?.id}
         onMessageSent={() => setRefreshKey((key) => key + 1)}
-      />
+        /><br></br><br></br><br></br>
+        <BarterRequestsList key={chat_id} chatId={chat_id} onRequestsLoaded={setBarterRequests}/>
+        </div>
+      
+      </div>
+      
+      
+      
     </div>
   );
 }

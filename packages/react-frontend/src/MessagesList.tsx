@@ -5,6 +5,7 @@ import { UserName } from "./services/userData";
 import { DateWithTime } from "./services/dateConverter";
 import { API_URL } from "./constants";
 import type { BarterRequest } from "./BarterRequestsList";
+import MessageForm from "./MessageForm";
 
 type Message = {
   id: string;
