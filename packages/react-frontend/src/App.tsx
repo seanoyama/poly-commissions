@@ -10,9 +10,7 @@ function App() {
     <>
     <AuthProvider>
       <BrowserRouter>
-      <head><meta name="google-adsense-account" content="ca-pub-7137607233060106"/>
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7137607233060106"
-     crossOrigin="anonymous"></script></head>
+      
         <section className="page">
           
           <Sidebar />
