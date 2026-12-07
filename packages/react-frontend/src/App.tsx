@@ -10,9 +10,10 @@ function App() {
     <>
     <AuthProvider>
       <BrowserRouter>
+      <head><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7137607233060106"
+              crossOrigin="anonymous"></script></head>
         <section className="page">
-          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7137607233060106"
-              crossOrigin="anonymous"></script>
+          
           <Sidebar />
           <Navbar />
           
