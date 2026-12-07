@@ -14,6 +14,7 @@ export default function MessagesPage() {
 
   return (
     <div className="main">
+      <title>Messages | PolyCommissions</title>
       <h1>Messages</h1>
       <MessagesList chat_id={chat_id} refreshKey={refreshKey} barterRequests={barterRequests} />
       <BarterRequestsList key={chat_id} chatId={chat_id} onRequestsLoaded={setBarterRequests}/>
