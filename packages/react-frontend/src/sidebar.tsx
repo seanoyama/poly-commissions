@@ -1,5 +1,4 @@
 import { useAuth } from "./SessionContext";
-// import {react_url} from "./constants"
 
 export default function Sidebar() {
   const { user } = useAuth(); //add session

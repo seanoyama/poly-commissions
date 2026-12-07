@@ -28,7 +28,6 @@ router.get("/:id", async (req, res) => {
     const { data, error } = await supabase
       .from("chats")
       .select("*")
-      // .or('req.params.id.eq."user_one",req.params.id.eq."user_two"')
       .eq("id", req.params.id)
       .maybeSingle();
     if (error) throw error;

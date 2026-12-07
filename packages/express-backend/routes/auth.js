@@ -42,7 +42,6 @@ router.post("/login", async (req, res) => {
 });
 router.get("/", async (req, res) => {
   try {
-    // let query = supabase.from("auth.sessions").select("*");
     let query = supabase.auth.getSession()
     const { data, error } = await query;
     if (error) throw error;
@@ -53,7 +52,6 @@ router.get("/", async (req, res) => {
 });
 router.get("/user", async (req, res) => {
   try {
-    // let query = supabase.from("auth.sessions").select("*");
     let query = supabase.auth.getUser();
     const { data, error } = await query;
     if (error) throw error;

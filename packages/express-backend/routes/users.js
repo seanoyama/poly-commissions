@@ -91,7 +91,6 @@ router.patch("/:id", async (req, res) => {
   }
 });
 
-// delete was throwing a 404 error when the test expects a 500 so i fixed it
 router.delete("/:id", async (req, res) => {
   try {
     const { data: user, error: lookupError } = await supabase

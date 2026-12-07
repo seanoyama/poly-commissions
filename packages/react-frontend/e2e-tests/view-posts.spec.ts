@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-// import {API_URL, react_url} from "../src/constants";
 
 test('check posts heading', async ({ page }) => {
   await page.goto(`localhost:5173/posts`);
@@ -55,14 +54,5 @@ test('usertest chat with Test User', async ({page})=>{
   await page.goto('localhost:5173/messages')
 
   await expect(page.getByRole('link', {name: 'Chat with Test User and usertest'}).first()).toBeVisible();
-
-    // // navigate into the chat
-    // await page.getByRole('link', { name: 'Chat with usertest and Test User' }).click();
-
-    // // type in message form and send with button
-    // await page.getByLabel('Message').fill("usertest's message");
-    // await page.getByRole('button', { name: 'Send' }).click();
-
-    // await expect(page.getByText("usertest's message")).toBeVisible();
 
 })

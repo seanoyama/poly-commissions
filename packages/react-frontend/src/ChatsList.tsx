@@ -20,9 +20,6 @@ export default function ChatsList(props: any) {
   if (!session || !user)
     return <div>Please log in to view your messages.</div>;
   let url = `${API_URL}/chats?user=${encodeURIComponent(user?.id)}`;
-  // if (user) {
-  //   url += `?user=${encodeURIComponent(user?.id)}`;
-  // }
   console.log(url);
 
   const [chats, setChats] = useState<Chat[]>([]);
