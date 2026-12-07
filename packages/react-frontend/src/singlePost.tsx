@@ -48,6 +48,7 @@ export default function SinglePost(props: any) {
   return (
     <>
       <h1>Post: {post?.title}</h1>
+      <h3>Created by: <a href={`/users/${post?.user_id}`}><UserName uuid={post?.user_id}></UserName></a></h3>
       <h2>{post?.category}</h2>
       <section className="post-page-image">
         <img src={post?.images[0]}></img>
@@ -56,14 +57,15 @@ export default function SinglePost(props: any) {
 
       <p>
         Create new chat with <UserName uuid={post?.user_id} />:
-      </p>
-
-      <ChatForm
+        <ChatForm
         user_one={post?.user_id}
         user_two={user?.id}
         post_id={post?.id}
         onChatCreate={() => setRefreshKey((key) => key + 1)}
       />
+      </p>
+
+      
       {post && user && post.user_id !== user.id && (
         <BarterOfferForm postId={post.id} postTitle={post.title} />
       )}
