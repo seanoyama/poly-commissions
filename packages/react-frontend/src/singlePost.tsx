@@ -47,31 +47,37 @@ export default function SinglePost(props: any) {
   console.log(post?.images[0]);
   return (
     <>
-      <h1>Post: {post?.title}</h1>
-      <h3>Created by: <a href={`/users/${post?.user_id}`}><UserName uuid={post?.user_id}></UserName></a></h3>
-      <h2>{post?.category}</h2>
-      <section className="post-page-image">
-        <img src={post?.images[0]}></img>
-      </section>
-      <p>Price: {post?.price}</p>
+    <h1>Post: {post?.title}</h1>
+        <h3>Created by: <a href={`/users/${post?.user_id}`}><UserName uuid={post?.user_id}></UserName></a></h3>
+        <h2>{post?.category}</h2>
+    <div className="single-post-elements">
+      <div>
+        <section className="post-page-image">
+          <img src={post?.images[0]}></img>
+        </section>
+      </div>
+      <div>
+        <p>Price: {post?.price}</p>
+        <p>
+          Create new chat with <UserName uuid={post?.user_id} />:
+          <ChatForm
+          user_one={post?.user_id}
+          user_two={user?.id}
+          post_id={post?.id}
+          onChatCreate={() => setRefreshKey((key) => key + 1)}
+        />
+        </p>   
+        {post && user && post.user_id !== user.id && (
+          <BarterOfferForm postId={post.id} postTitle={post.title} />
+        )}
+        <section className="paypal">
+          <Checkout />
+        </section>
 
-      <p>
-        Create new chat with <UserName uuid={post?.user_id} />:
-        <ChatForm
-        user_one={post?.user_id}
-        user_two={user?.id}
-        post_id={post?.id}
-        onChatCreate={() => setRefreshKey((key) => key + 1)}
-      />
-      </p>
-
+      </div>
+    </div>
       
-      {post && user && post.user_id !== user.id && (
-        <BarterOfferForm postId={post.id} postTitle={post.title} />
-      )}
-      <section className="paypal">
-        <Checkout />
-      </section>
+      
     </>
   );
 }

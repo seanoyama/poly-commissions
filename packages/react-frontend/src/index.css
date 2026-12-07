@@ -720,3 +720,13 @@ input[type="date"]:focus {
 .landing-header {
   text-align: center;
 }
+
+.post-page-image img{
+    max-width: 300px;
+    max-height: 300px;
+}
+
+.single-post-elements {
+  display: flex;
+  gap: 16px;
+}
