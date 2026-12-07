@@ -67,7 +67,7 @@ export default function MessageForm({
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="message-form" onSubmit={handleSubmit}>
       <label>Message </label>
       <input
         id="message-body"

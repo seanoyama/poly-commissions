@@ -7,6 +7,7 @@ export default function ProfilePage() {
   const uuid = useParams();
     return (
     <div className="main">
+      <title>Post | PolyCommissions</title>
       <SinglePost id={uuid} />
     </div>
   );
