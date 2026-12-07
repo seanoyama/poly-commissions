@@ -706,3 +706,17 @@ input[type="date"]:focus {
 .chat-and-messages > * {
   grid-area: 1 / 1; /* Places all children in row 1, column 1 */
 }
+
+.landing-page {
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+.landing-page ol {
+  font-size: large;
+}
+
+.landing-header {
+  text-align: center;
+}
