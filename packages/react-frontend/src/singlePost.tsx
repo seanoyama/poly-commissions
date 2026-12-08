@@ -15,11 +15,16 @@ type Post = {
   price: number;
   category: string;
   location: string;
-  images: string;
+  images: string[];
 };
 
-export default function SinglePost(props: any) {
-  const id = props.id.uuid;
+interface SinglePostProps {
+  id: {
+    uuid: string;
+  };
+}
+
+export default function SinglePost({ id }: SinglePostProps) {
   const [refreshKey, setRefreshKey] = useState(0);
 
   const { user } = useAuth();
@@ -43,7 +48,7 @@ export default function SinglePost(props: any) {
       .catch((err: Error) => {
         console.log(err);
       });
-  }, [refreshKey]);
+  }, [refreshKey, url]);
   console.log(post?.images[0]);
   return (
     <>
@@ -65,10 +70,13 @@ export default function SinglePost(props: any) {
         onChatCreate={() => setRefreshKey((key) => key + 1)}
       />
       {post && user && post.user_id !== user.id && (
-        <BarterOfferForm postId={post.id} postTitle={post.title} />
+        <BarterOfferForm
+          postId={post.id}
+          postTitle={post.title}
+        />
       )}
       <section className="paypal">
-        <Checkout />
+        {post && <Checkout postId={post.id} />}
       </section>
     </>
   );

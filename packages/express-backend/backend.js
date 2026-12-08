@@ -28,6 +28,7 @@ app.use("/auth", authRouter);
 app.use("/messages", messagesRouter);
 app.use("/chats", chatsRouter);
 app.use("/exchange-requests", exchangeRequestsRouter);
+app.use("/api", paypalRouter);
 
 const client = new Client({
   clientCredentialsAuthCredentials: {
@@ -45,10 +46,45 @@ const client = new Client({
 
 const ordersController = new OrdersController(client);
 
-// 1. Create Order Route
 app.post("/api/orders", async (req, res) => {
   try {
-    const { cart } = req.body; // Calculate real price on server using cart IDs
+    const { cart } = req.body;
+    if (!cart || cart.length === 0) {
+      return res.status(400).json({ error: "Cart is empty." });
+    }
+
+    const itemIds = cart.map((item) => item.id);
+
+    const { data: dbItems, error } = await supabase
+      .from("posts")
+      .select("id, price")
+      .in("id", itemIds);
+
+    if (error) {
+      throw new Error(`Supabase error: ${error.message}`);
+    }
+
+    if (!dbItems || dbItems.length !== itemIds.length) {
+      return res
+        .status(400)
+        .json({ error: "One or more items were not found." });
+    }
+
+    const priceMap = new Map(
+      dbItems.map((item) => [item.id, Number(item.price)])
+    );
+    const totalAmount = cart.reduce((sum, cartItem) => {
+      const unitPrice = priceMap.get(cartItem.id) ?? 0;
+      const quantity = cartItem.quantity ?? 1;
+      return sum + unitPrice * quantity;
+    }, 0);
+
+    if (totalAmount <= 0) {
+      return res
+        .status(400)
+        .json({ error: "Invalid order total." });
+    }
+
     const collect = {
       body: {
         intent: "CAPTURE",
@@ -56,7 +92,7 @@ app.post("/api/orders", async (req, res) => {
           {
             amount: {
               currencyCode: "USD",
-              value: "19.99" // Replace with dynamic server-calculated total
+              value: totalAmount.toFixed(2)
             }
           }
         ]
