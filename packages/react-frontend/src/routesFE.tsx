@@ -6,15 +6,15 @@ import ProfilePage from "./pages/ProfilePage";
 import ChatsPage from "./pages/ChatsPage";
 import PostInfoPage from "./pages/PostInfoPage";
 import { Routes, Route } from "react-router-dom";
-// import { type RouteConfig, index } from '@react-router/dev/routes';
- 
-// export default [index('routes/home.tsx')] ;
-export default function RoutesFE() {
 
+export default function RoutesFE() {
   return (
     <Routes>
       <Route path="/messages" element={<ChatsPage />} />
-      <Route path="/messages/:chat_id" element={<MessagesPage />} />
+      <Route
+        path="/messages/:chat_id"
+        element={<MessagesPage />}
+      />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/posts" element={<PostsPage />} />
       <Route path="/posts/:uuid" element={<PostInfoPage />} />

@@ -3,7 +3,7 @@ import { UserName } from "./services/userData";
 import ChatForm from "./ChatForm";
 import BarterOfferForm from "./BarterOfferForm";
 
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./authContext";
 import { API_URL } from "./constants";
 import Checkout from "./paypal";
 
@@ -51,7 +51,7 @@ export default function SinglePost({ id }: SinglePostProps) {
   }, [refreshKey, url]);
   console.log(post?.images[0]);
   return (
-    <>
+    <section>
       <h1>Post: {post?.title}</h1>
       <h2>{post?.category}</h2>
       <section className="post-page-image">
@@ -60,7 +60,8 @@ export default function SinglePost({ id }: SinglePostProps) {
       <p>Price: {post?.price}</p>
 
       <p>
-        Create new chat with <UserName uuid={post?.user_id} />:
+        Create new chat with{" "}
+        {post?.user_id && <UserName uuid={post.user_id} />}:
       </p>
 
       <ChatForm
@@ -78,6 +79,6 @@ export default function SinglePost({ id }: SinglePostProps) {
       <section className="paypal">
         {post && <Checkout postId={post.id} />}
       </section>
-    </>
+    </section>
   );
 }

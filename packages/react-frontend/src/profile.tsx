@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import PostsList from "./PostsList";
-import { API_URL } from "./constants"
+import { API_URL } from "./constants";
 
 export default function Profile() {
   type User = {
@@ -33,7 +33,7 @@ export default function Profile() {
       .catch((err: Error) => {
         console.log(err);
       });
-  }, []);
+  }, [url]);
   return (
     <>
       <h1>Profile</h1>

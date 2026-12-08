@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./authContext";
 import { UserName } from "./services/userData";
 
 import { API_URL } from "./constants";
@@ -51,7 +51,7 @@ export default function ChatsList(props: ChatsListProps) {
       .finally(() => {
         setLoading(false);
       });
-  }, [chat_id, refreshKey]);
+  }, [chat_id, refreshKey, session, user]);
 
   if (!session || !user) {
     return <div>Please log in to view your messages.</div>;

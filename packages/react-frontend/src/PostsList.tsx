@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import BarterOfferForm from "./BarterOfferForm";
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./authContext";
 
 import { API_URL } from "./constants";
 

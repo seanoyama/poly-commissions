@@ -9,8 +9,6 @@ export function ReadableDate(props: DateProps) {
   return new Intl.DateTimeFormat().format(date);
 }
 
-\
-
 export function DateWithTime(props: DateProps) {
   const date = new Date(props.iso_string);
   const formatted_date = new Intl.DateTimeFormat(undefined, {
