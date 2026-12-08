@@ -7,6 +7,7 @@ export default function LandingPage() {
         <div className="landing-header">
           <h1>PolyCommissions</h1>
           <h3>Your one-stop site for trade between fellow Mustangs.</h3>
+          <p>For students who want to offer or commission services, Poly Commissions is a general software which allows trading services with fellow students. Our product ensures that users are Cal Poly Students and allows not only payment but also the exchange of services.</p>
         </div>
         <ol className="landing-steps">
           <li>
