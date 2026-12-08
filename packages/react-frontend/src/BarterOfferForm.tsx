@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./authContext";
 import { supabase } from "./supabase";
 import { API_URL } from "./constants";
 
