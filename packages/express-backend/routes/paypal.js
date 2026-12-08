@@ -108,3 +108,5 @@ router.post("/orders/:orderID/capture", async (req, res) => {
     res.status(500).json({ error: "Failed to capture order." });
   }
 });
+
+export default router;
