@@ -19,9 +19,7 @@ type Post = {
 };
 
 interface SinglePostProps {
-  id: {
-    uuid: string;
-  };
+  id: string;
 }
 
 export default function SinglePost({ id }: SinglePostProps) {
