@@ -16,6 +16,5 @@ export function DateWithTime(props: any){
             minute: "numeric", hour12: true
         }
     ).format(date);
-    console.log(formatted_date);
     return formatted_date;
 }
