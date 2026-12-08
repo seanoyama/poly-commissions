@@ -55,10 +55,14 @@ export default function SignupForm() {
         err instanceof Error
           ? err.message
           : "Unable to create your account."
+          
       );
+      
     } finally {
       setIsSubmitting(false);
+      
     }
+    console.log(error);
   }
 
   return (
