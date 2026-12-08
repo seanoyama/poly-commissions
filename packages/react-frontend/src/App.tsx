@@ -10,7 +10,9 @@ function App() {
     <>
     <AuthProvider>
       <BrowserRouter>
+      
         <section className="page">
+          
           <Sidebar />
           <Navbar />
           

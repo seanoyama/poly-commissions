@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import {API_URL} from "./constants";
+
 type Chat = {
   id: string;
   user_one: string;
@@ -28,6 +29,54 @@ export default function ChatForm({
 
     const [error, setError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [chatCheck, setChatCheck] = useState<{
+      userOne: string;
+      userTwo: string;
+      exists: boolean;
+      error?: string;
+    } | null>(null);
+
+    useEffect(() => {
+      if (!user_one || !user_two) {
+        return;
+      }
+
+      let active = true;
+      const filteredUrl = `${url}?user=${user_one}&user_two=${user_two}`;
+
+      fetch(filteredUrl)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Could not check for an existing chat.");
+          }
+          return response.json() as Promise<Chat[]>;
+        })
+        .then((chats) => {
+          if (active) {
+            const exists = chats.length > 0;
+            setChatCheck({ userOne: user_one, userTwo: user_two, exists });
+          }
+        })
+        .catch(() => {
+          if (active) {
+            setChatCheck({
+              userOne: user_one,
+              userTwo: user_two,
+              exists: false,
+              error: "Could not check for an existing chat."
+            });
+          }
+        });
+
+      return () => {
+        active = false;
+      };
+    }, [user_one, user_two]);
+
+    const currentChatCheck = chatCheck && chatCheck.userOne === user_one && chatCheck.userTwo === user_two
+      ? chatCheck
+      : null;
+    const chatExists = currentChatCheck?.exists ?? false;
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -47,16 +96,17 @@ export default function ChatForm({
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(chat)
         });
-
-        if (!response.ok) {
+        const data = await response.json().catch(() => null) as { id?: string; error?: string } | null;
+        if (!response.ok || !data?.id) {
             const details = await response.text();
             throw new Error(details || "Unable to create chat.");
         }
+        window.location.href = `/messages/${data.id}`;
 
 
         onChatCreate();
         } catch (err) {
-        setError(err instanceof Error ? err.message : "Unable to send message.");
+        setError(err instanceof Error ? err.message : "Unable to create chat.");
         } finally {
         setIsSubmitting(false);
         }
@@ -66,8 +116,7 @@ export default function ChatForm({
     return (
         <form onSubmit={handleSubmit}>
         {error && <p className="error-message">{error}</p>}
-        <label>Create Chat: </label>
-        <button type="submit" disabled={isSubmitting || !user_one || !user_two || !post_id}>
+        <button type="submit" disabled={isSubmitting || !user_one || !user_two || !post_id || chatExists}>
             {isSubmitting ? "Creating..." : "Create"}
         </button>
         </form>

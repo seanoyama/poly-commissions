@@ -12,8 +12,10 @@ router.get("/", async (req, res) => {
   try {
     let query = supabase.from("chats").select("*");
     if(req.query.user){
-      // checks if user is either user_one or user_two of the chats
       query = query.or(`user_one.eq.${req.query.user},user_two.eq.${req.query.user}`);
+    }
+    if(req.query.user_two){
+      query = query.or(`user_one.eq.${req.query.user_two},user_two.eq.${req.query.user_two}`);
     }
     const { data, error } = await query;
     if (error) throw error;
@@ -28,7 +30,6 @@ router.get("/:id", async (req, res) => {
     const { data, error } = await supabase
       .from("chats")
       .select("*")
-      // .or('req.params.id.eq."user_one",req.params.id.eq."user_two"')
       .eq("id", req.params.id)
       .maybeSingle();
     if (error) throw error;
