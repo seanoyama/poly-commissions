@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import BarterOfferForm from "./BarterOfferForm";
 import { useAuth } from "./SessionContext";
-// import Checkout from "./paypal";
 
 import { API_URL } from "./constants";
 

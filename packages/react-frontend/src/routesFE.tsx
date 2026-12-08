@@ -7,9 +7,7 @@ import ChatsPage from "./pages/ChatsPage";
 import PostInfoPage from "./pages/PostInfoPage";
 import LandingPage from "./pages/LandingPage";
 import { Routes, Route } from "react-router-dom";
-// import { type RouteConfig, index } from '@react-router/dev/routes';
- 
-// export default [index('routes/home.tsx')] ;
+
 export default function RoutesFE() {
 
   return (
