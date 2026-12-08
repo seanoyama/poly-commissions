@@ -1,15 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { supabase } from "./supabase";
 
-//import {API_URL} from "./constants"
-
-// type LoginResponse = {
-//   error?: string;
-//   user?: {
-//     email?: string | null;
-//   };
-// };
-
 export default function LoginForm() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -28,10 +19,11 @@ export default function LoginForm() {
     const password = String(formData.get("password"));
 
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
+      const { data, error } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
       if (error || !data.user || !data.session) {
         throw new Error(error?.message ?? "Unable to log in.");
       }

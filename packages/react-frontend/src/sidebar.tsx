@@ -9,7 +9,6 @@ export default function Sidebar() {
       <a href={user_url}>Profile</a>
       <a href={`/posts`}>Posts</a>
       <a href={`/messages`}>Messages</a>
-      <a href={`/settings`}>Settings</a>
     </section>
   );
 }

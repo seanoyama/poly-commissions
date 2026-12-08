@@ -12,24 +12,26 @@ type Chat = {
   post_id: string;
   created_at: string;
 };
-export default function ChatsList(props: any) {
-  const { session, user } = useAuth();
-  const chat_id = props.chat_id;
-  const refreshKey = props.refreshKey;
 
-  if (!session || !user)
-    return <div>Please log in to view your messages.</div>;
-  let url = `${API_URL}/chats?user=${encodeURIComponent(user?.id)}`;
-  // if (user) {
-  //   url += `?user=${encodeURIComponent(user?.id)}`;
-  // }
-  console.log(url);
+interface ChatsListProps {
+  chat_id?: string | number;
+  refreshKey?: number;
+}
 
+export default function ChatsList(props: ChatsListProps) {
   const [chats, setChats] = useState<Chat[]>([]);
   const [error, setError] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
+  const { session, user } = useAuth();
+  const chat_id = props.chat_id;
+  const refreshKey = props.refreshKey;
+
   useEffect(() => {
+    if (!session || !user) return;
+
+    const url = `${API_URL}/chats?user=${encodeURIComponent(user.id)}`;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     setError("");
 
@@ -50,6 +52,10 @@ export default function ChatsList(props: any) {
         setLoading(false);
       });
   }, [chat_id, refreshKey]);
+
+  if (!session || !user) {
+    return <div>Please log in to view your messages.</div>;
+  }
 
   return (
     <div>

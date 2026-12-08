@@ -17,13 +17,13 @@ type Message = {
   created_at: string;
 };
 
-interface PostsListProps {
+interface MessageListProps {
   chat_id?: string | number;
   refreshKey?: number;
   barterRequests?: BarterRequest[];
 }
 
-export default function MessagesList(props: PostsListProps) {
+export default function MessagesList(props: MessageListProps) {
   const chat_id = props.chat_id;
   const refreshKey = props.refreshKey;
   const barterRequests: BarterRequest[] =
