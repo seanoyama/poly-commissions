@@ -35,8 +35,6 @@ export default function Posts() {
     setError("");
     setMessage("");
 
-    console.log("submit fired", { user, image });
-
     if (!user) {
       setError("You must be logged in to create a listing.");
       return;

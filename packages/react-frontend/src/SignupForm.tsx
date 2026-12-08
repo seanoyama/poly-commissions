@@ -98,7 +98,6 @@ export default function SignupForm() {
         className="LoginEntry"
       />
 
-      {error && <p role="alert">{error}</p>}
       {message && <p>{message}</p>}
 
       <button

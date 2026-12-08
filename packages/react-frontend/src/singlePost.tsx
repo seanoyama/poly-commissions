@@ -26,7 +26,6 @@ export default function SinglePost(props: any) {
 
   // make urls by concatenating with post id
   const url = `${API_URL}/posts/${id}`;
-  console.log(url);
   const [post, getPost] = useState<Post>();
   useEffect(() => {
     fetch(url)
@@ -44,7 +43,6 @@ export default function SinglePost(props: any) {
         console.log(err);
       });
   }, [refreshKey]);
-  console.log(post?.images[0]);
   return (
     <>
     <h1>Post: {post?.title}</h1>
@@ -58,7 +56,7 @@ export default function SinglePost(props: any) {
       </div>
       <div>
         <p>Price: {post?.price}</p>
-        <p>
+        <div>
           Create new chat with <UserName uuid={post?.user_id} />:
           <ChatForm
           user_one={post?.user_id}
@@ -66,7 +64,7 @@ export default function SinglePost(props: any) {
           post_id={post?.id}
           onChatCreate={() => setRefreshKey((key) => key + 1)}
         />
-        </p>   
+        </div>   
         {post && user && post.user_id !== user.id && (
           <BarterOfferForm postId={post.id} postTitle={post.title} />
         )}
