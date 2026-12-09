@@ -6,7 +6,6 @@ const auth = {
   getUser: jest.fn()
 };
 
-// jest can mock supabase (supacool)
 jest.unstable_mockModule("../utils/supabase.js", () => ({
   supabase: { auth }
 }));
