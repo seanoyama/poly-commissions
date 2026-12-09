@@ -94,12 +94,13 @@ router.post("/orders", async (req, res) => {
       typeof body === "string" ? JSON.parse(body) : body;
     res.status(httpResponse.statusCode).json(parsedBody);
   } catch (error) {
-  console.error('Failed to create order:', error);
-  res.status(500).json({ 
-    error: 'Failed to create order.',
-    details: error.message || error.result || error
-  });
-}
+    console.error("Failed to create order:", error);
+    res.status(500).json({
+      error: "Failed to create order.",
+      details: error.message || error.result || error
+    });
+  }
+});
 
 // 2. Capture Order Route
 router.post("/orders/:orderID/capture", async (req, res) => {
