@@ -23,7 +23,7 @@ const client = new Client({
   environment: Environment.Sandbox,
   logging: {
     logLevel: LogLevel.Info,
-    logRequest: { logBody: true },
+    logRequest: { logBody: true }, //turn off for prod
     logResponse: { logHeaders: true }
   }
 });
@@ -50,7 +50,7 @@ router.post("/orders", async (req, res) => {
       throw new Error(`Supabase error: ${error.message}`);
     }
 
-    if (!dbItems || dbItems.length !== itemIds.length) {
+    if (!dbItems || dbItems.length !== new Set(itemIds).size) {
       return res
         .status(400)
         .json({ error: "One or more items were not found." });
