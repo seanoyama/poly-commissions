@@ -8,15 +8,12 @@ import PostInfoPage from "./pages/PostInfoPage";
 import LandingPage from "./pages/LandingPage";
 import { Routes, Route } from "react-router-dom";
 
-
 export default function RoutesFE() {
+
   return (
     <Routes>
       <Route path="/messages" element={<ChatsPage />} />
-      <Route
-        path="/messages/:chat_id"
-        element={<MessagesPage />}
-      />
+      <Route path="/messages/:chat_id" element={<MessagesPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/posts" element={<PostsPage />} />
       <Route path="/posts/:uuid" element={<PostInfoPage />} />

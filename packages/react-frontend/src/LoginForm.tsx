@@ -19,11 +19,10 @@ export default function LoginForm() {
     const password = String(formData.get("password"));
 
     try {
-      const { data, error } =
-        await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
       if (error || !data.user || !data.session) {
         throw new Error(error?.message ?? "Unable to log in.");
       }
