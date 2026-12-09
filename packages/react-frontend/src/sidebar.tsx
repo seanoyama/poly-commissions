@@ -1,4 +1,4 @@
-import { useAuth } from "./authContext";
+import { useAuth } from "./SessionContext";
 
 export default function Sidebar() {
   const { user } = useAuth(); //add session
@@ -8,6 +8,7 @@ export default function Sidebar() {
       <a href={user_url}>Profile</a>
       <a href={`/posts`}>Posts</a>
       <a href={`/messages`}>Messages</a>
+      <a href={`/settings`}>Settings</a>
     </section>
   );
 }
