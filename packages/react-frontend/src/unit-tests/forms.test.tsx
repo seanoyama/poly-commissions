@@ -196,7 +196,8 @@ test("reports a failed message without refreshing", async () => {
 test("creates a chat and calls its refresh callback", async () => {
   const fetchMock = jest
     .fn<typeof fetch>()
-    .mockResolvedValue({ ok: true } as Response);
+    .mockResolvedValueOnce({ ok: true, json: async () => [] } as Response)
+    .mockResolvedValueOnce({ ok: true, json: async () => ({ id: "chat" }) } as Response);
   globalThis.fetch = fetchMock;
   const onChatCreate = jest.fn();
   render(
@@ -207,6 +208,7 @@ test("creates a chat and calls its refresh callback", async () => {
       onChatCreate={onChatCreate}
     />
   );
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
   fireEvent.submit(
     screen
       .getByRole("button", { name: "Create" })
@@ -217,7 +219,7 @@ test("creates a chat and calls its refresh callback", async () => {
   );
   expect(
     JSON.parse(
-      (fetchMock.mock.calls[0][1] as RequestInit).body as string
+      (fetchMock.mock.calls[1][1] as RequestInit).body as string
     )
   ).toEqual({
     user_one: "one",

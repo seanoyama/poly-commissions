@@ -21,7 +21,7 @@ interface SessionResponse {
 
 const useAuth = jest.fn<() => AuthContextType>();
 const getSession = jest.fn<() => Promise<SessionResponse>>();
-jest.unstable_mockModule("../SessionContext", () => ({
+jest.unstable_mockModule("../authContext", () => ({
   useAuth
 }));
 jest.unstable_mockModule("../supabase", () => ({
