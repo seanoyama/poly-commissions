@@ -85,7 +85,7 @@ router.post("/orders", async (req, res) => {
           }
         ]
       },
-      prefer: "return=minimal"
+      prefer: "return=representation"
     };
 
     const { body, ...httpResponse } =
