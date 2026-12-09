@@ -11,7 +11,7 @@ export default function ProfilePage() {
   return (
     <div className="main">
       <title>Post | PolyCommissions</title>
-      <SinglePost id={uuid} />;
+      <SinglePost id={uuid} />
     </div>
   );
 }
