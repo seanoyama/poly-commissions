@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import PostsList from "./PostsList";
-import { API_URL } from "./constants"
+import { API_URL } from "./constants";
 
 export default function Profile() {
   type User = {
@@ -19,6 +19,7 @@ export default function Profile() {
   const url = `${API_URL}/users/${uuid}`;
   const [user, getUser] = useState<User>();
   useEffect(() => {
+    if (!uuid || uuid === "undefined") return;
     fetch(url)
       .then((response) => {
         if (!response.ok) {
@@ -33,7 +34,7 @@ export default function Profile() {
       .catch((err: Error) => {
         console.log(err);
       });
-  }, []);
+  }, [url, uuid]);
   return (
     <>
       <h1>Profile</h1>

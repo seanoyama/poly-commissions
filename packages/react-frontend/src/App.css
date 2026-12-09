@@ -17,8 +17,6 @@
   }
 }
 
-/* Navigation */
-
 .navbar {
   position: sticky;
   top: 0;
@@ -339,4 +337,12 @@
     box-sizing: border-box;
     padding: 8px;
   }
+}
+.landing-steps li {
+  font-weight: 600;
+}
+
+.landing-steps li p {
+  font-weight: 400;
+  margin: 0.25rem 0 1rem 1.5rem;
 }

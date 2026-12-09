@@ -66,7 +66,7 @@ router.post("/", async (req, res) => {
       .select()
       .single();
     if (error) {
-      await supabase.auth.admin.deleteUser(created.user.id); // roll back
+      await supabase.auth.admin.deleteUser(created.user.id);
       throw error;
     }
     res.status(201).send(data);

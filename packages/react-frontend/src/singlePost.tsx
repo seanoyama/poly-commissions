@@ -3,7 +3,7 @@ import { UserName } from "./services/userData";
 import ChatForm from "./ChatForm";
 import BarterOfferForm from "./BarterOfferForm";
 
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./authContext";
 import { API_URL } from "./constants";
 import Checkout from "./paypal";
 
@@ -15,18 +15,20 @@ type Post = {
   price: number;
   category: string;
   location: string;
-  images: string;
+  images: string[];
 };
 
-export default function SinglePost(props: any) {
-  const id = props.id.uuid;
+interface SinglePostProps {
+  id: string;
+}
+
+export default function SinglePost({ id }: SinglePostProps) {
   const [refreshKey, setRefreshKey] = useState(0);
 
   const { user } = useAuth();
 
   // make urls by concatenating with post id
   const url = `${API_URL}/posts/${id}`;
-  console.log(url);
   const [post, getPost] = useState<Post>();
   useEffect(() => {
     fetch(url)
@@ -43,10 +45,10 @@ export default function SinglePost(props: any) {
       .catch((err: Error) => {
         console.log(err);
       });
-  }, [refreshKey]);
+  }, [refreshKey, url]);
   console.log(post?.images[0]);
   return (
-    <>
+    <section>
       <h1>Post: {post?.title}</h1>
       <h2>{post?.category}</h2>
       <section className="post-page-image">
@@ -55,7 +57,8 @@ export default function SinglePost(props: any) {
       <p>Price: {post?.price}</p>
 
       <p>
-        Create new chat with <UserName uuid={post?.user_id} />:
+        Create new chat with{" "}
+        {post?.user_id && <UserName uuid={post.user_id} />}:
       </p>
 
       <ChatForm
@@ -65,11 +68,14 @@ export default function SinglePost(props: any) {
         onChatCreate={() => setRefreshKey((key) => key + 1)}
       />
       {post && user && post.user_id !== user.id && (
-        <BarterOfferForm postId={post.id} postTitle={post.title} />
+        <BarterOfferForm
+          postId={post.id}
+          postTitle={post.title}
+        />
       )}
       <section className="paypal">
-        <Checkout />
+        {post && <Checkout key={post.id} postId={post.id} />}
       </section>
-    </>
+    </section>
   );
 }

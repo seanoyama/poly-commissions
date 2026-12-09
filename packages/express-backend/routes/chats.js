@@ -12,8 +12,10 @@ router.get("/", async (req, res) => {
   try {
     let query = supabase.from("chats").select("*");
     if(req.query.user){
-      // checks if user is either user_one or user_two of the chats
       query = query.or(`user_one.eq.${req.query.user},user_two.eq.${req.query.user}`);
+    }
+    if(req.query.user_two){
+      query = query.or(`user_one.eq.${req.query.user_two},user_two.eq.${req.query.user_two}`);
     }
     const { data, error } = await query;
     if (error) throw error;

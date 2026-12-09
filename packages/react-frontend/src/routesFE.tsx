@@ -5,8 +5,8 @@ import PostsPage from "./pages/PostsPage";
 import ProfilePage from "./pages/ProfilePage";
 import ChatsPage from "./pages/ChatsPage";
 import PostInfoPage from "./pages/PostInfoPage";
+import LandingPage from "./pages/LandingPage";
 import { Routes, Route } from "react-router-dom";
- 
 export default function RoutesFE() {
 
   return (
@@ -18,6 +18,7 @@ export default function RoutesFE() {
       <Route path="/posts/:uuid" element={<PostInfoPage />} />
       <Route path="/users/:uuid" element={<ProfilePage />} />
       <Route path="/signup" element={<SignupPage />} />
+      <Route path="/" element={<LandingPage />} />
     </Routes>
   );
 }

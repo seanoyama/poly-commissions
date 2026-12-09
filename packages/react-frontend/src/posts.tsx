@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./authContext";
 import PostsList from "./PostsList";
 import PhotoUpload from "./photoUpload";
 
@@ -34,8 +34,6 @@ export default function Posts() {
     event.preventDefault();
     setError("");
     setMessage("");
-
-    console.log("submit fired", { user, image });
 
     if (!user) {
       setError("You must be logged in to create a listing.");
