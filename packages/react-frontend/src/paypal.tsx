@@ -3,9 +3,13 @@ import {
   PayPalScriptProvider,
   PayPalButtons
 } from "@paypal/react-paypal-js";
-import {API_URL} from "./constants";
+import { API_URL } from "./constants";
 
-export default function Checkout() {
+interface CheckoutProps {
+  postId: string;
+}
+
+export default function Checkout({ postId }: CheckoutProps) {
   const [message, setMessage] = useState("");
 
   const initialOptions = {
@@ -16,16 +20,13 @@ export default function Checkout() {
 
   // Calls Express backend to create the PayPal order
   const handleCreateOrder = async () => {
-    const response = await fetch(
-      `${API_URL}/api/orders`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          cart: [{ id: "ITEM_123", quantity: 1 }]
-        })
-      }
-    );
+    const response = await fetch(`${API_URL}/api/orders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        cart: [{ id: postId, quantity: 1 }]
+      })
+    });
 
     const orderData = await response.json();
     if (orderData.id) {
@@ -37,7 +38,7 @@ export default function Checkout() {
   // Calls Express backend to finalize payment after buyer approves
   const handleApprove = async (data: { orderID: unknown }) => {
     const response = await fetch(
-      `${API_URL}/${data.orderID}/capture`,
+      `${API_URL}/api/orders/${data.orderID}/capture`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" }
@@ -52,7 +53,6 @@ export default function Checkout() {
       setMessage(
         `Transaction ${transaction.status}: ${transaction.id}`
       );
-      // Update your database or redirect to a success page here
     } else {
       setMessage("Payment failed or declined.");
     }

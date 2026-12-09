@@ -1,20 +1,23 @@
-
 //function that converts time from ISO 8601 format to a more readable format
-export function ReadableDate(props: any){
-    const date = new Date(props.iso_string);
-
-    return new Intl.DateTimeFormat().format(date);
-
+interface DateProps {
+  iso_string: string | number | Date;
 }
 
-export function DateWithTime(props: any){
-    const date = new Date(props.iso_string);
-    let formatted_date = new Intl.DateTimeFormat(
-        undefined, {
-            year: "numeric", month: "numeric", 
-            day: "numeric", hour: "numeric", 
-            minute: "numeric", hour12: true
-        }
-    ).format(date);
-    return formatted_date;
+export function ReadableDate(props: DateProps) {
+  const date = new Date(props.iso_string);
+
+  return new Intl.DateTimeFormat().format(date);
+}
+
+export function DateWithTime(props: DateProps) {
+  const date = new Date(props.iso_string);
+  const formatted_date = new Intl.DateTimeFormat(undefined, {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    hour12: true
+  }).format(date);
+  return formatted_date;
 }

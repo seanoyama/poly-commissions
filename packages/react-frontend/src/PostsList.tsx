@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import BarterOfferForm from "./BarterOfferForm";
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./authContext";
 
 import { API_URL } from "./constants";
 
@@ -12,14 +12,20 @@ type Post = {
   price: number;
   category: string;
   location: string;
-  images: string;
+  images: string[];
   user_id: string;
 };
 
-export default function PostsList(props: any) {
+interface PostsListProps {
+  user_id?: string | number;
+  refreshKey?: number;
+}
+
+export default function PostsList({
+  user_id,
+  refreshKey
+}: PostsListProps) {
   const { user } = useAuth();
-  const user_id = props.user_id;
-  const refreshKey = props.refreshKey;
 
   const [posts, setPosts] = useState<Post[]>([]);
   const [error, setError] = useState<string>("");
@@ -31,6 +37,7 @@ export default function PostsList(props: any) {
       url += `?user_id=${encodeURIComponent(user_id)}`;
     }
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     setError("");
 
