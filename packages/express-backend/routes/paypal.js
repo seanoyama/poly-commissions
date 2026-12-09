@@ -116,7 +116,11 @@ router.post("/orders/:orderID/capture", async (req, res) => {
     res.status(httpResponse.statusCode).json(JSON.parse(body));
   } catch (error) {
     console.error("Failed to capture order:", error);
-    res.status(500).json({ error: "Failed to capture order." });
+    console.error("Failed to capture order:", error);
+    res.status(error.statusCode || 500).json({
+      error: "Failed to capture order.",
+      details: error.result || error.message || error
+    });
   }
 });
 
