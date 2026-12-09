@@ -123,17 +123,19 @@ test("loads barter requests and lets the recipient accept", async () => {
     offered_post: null,
     off_app_offer_text: "Art"
   };
-  const fetchMock = jest.jest
+  const fetchMock = jest
     .fn<typeof fetch>()
     .mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve([request])
     } as Response)
-    .mockResolvedValueOnce({ ok: true })
+    .mockResolvedValueOnce({
+      ok: true
+    } as Response)
     .mockResolvedValue({
       ok: true,
       json: async () => [{ ...request, status: "accepted" }]
-    });
+    } as Response);
   globalThis.fetch = fetchMock;
   const onRequestsLoaded = jest.fn();
   render(

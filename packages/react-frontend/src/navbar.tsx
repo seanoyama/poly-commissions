@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "./SessionContext";
+import { useAuth } from "./authContext";
 import { supabase } from "./supabase";
 
 export default function Navbar() {
@@ -15,9 +15,12 @@ export default function Navbar() {
     try {
       const { error } = await supabase.auth.signOut();
       if (error) {
-        const { data, error: sessionError } = await supabase.auth.getSession();
+        const { data, error: sessionError } =
+          await supabase.auth.getSession();
         if (!sessionError && !data.session) {
-          setLogoutError("Signed out on this device, but the server could not confirm logout.");
+          setLogoutError(
+            "Signed out on this device, but the server could not confirm logout."
+          );
           navigate("/");
           return;
         }
@@ -25,7 +28,11 @@ export default function Navbar() {
       }
       navigate("/");
     } catch (error) {
-      setLogoutError(error instanceof Error ? error.message : "Unable to log out.");
+      setLogoutError(
+        error instanceof Error
+          ? error.message
+          : "Unable to log out."
+      );
     } finally {
       setLoggingOut(false);
     }
@@ -42,13 +49,19 @@ export default function Navbar() {
         </li>
         <li>
           {session ? (
-            <button className="nav-logout" type="button" onClick={handleLogout} disabled={loggingOut}>
+            <button
+              className="nav-logout"
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}>
               {loggingOut ? "Logging out..." : "Logout"}
             </button>
           ) : (
             <a href="/login">Login</a>
           )}
-          {logoutError && <span role="alert">{logoutError}</span>}
+          {logoutError && (
+            <span role="alert">{logoutError}</span>
+          )}
         </li>
         <li>
           <a href={`/signup`}>Sign Up</a>
