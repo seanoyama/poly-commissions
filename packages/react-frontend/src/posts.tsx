@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { useAuth } from "./authContext";
+import { useAuth } from "./SessionContext";
 import PostsList from "./PostsList";
 import PhotoUpload from "./photoUpload";
 
