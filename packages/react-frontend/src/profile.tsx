@@ -18,15 +18,8 @@ export default function Profile() {
 
   const url = `${API_URL}/users/${uuid}`;
   const [user, getUser] = useState<User>();
-  if (uuid == "undefined"){
-    return (
-    <>
-      <h1>Profile</h1>
-      <p>Please log in to view your profile.</p>
-    </>
-  );
-  }
   useEffect(() => {
+    if (!uuid || uuid === "undefined") return;
     fetch(url)
       .then((response) => {
         if (!response.ok) {
