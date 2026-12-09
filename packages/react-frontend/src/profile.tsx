@@ -34,7 +34,7 @@ export default function Profile() {
       .catch((err: Error) => {
         console.log(err);
       });
-  }, [url]);
+  }, [url, uuid]);
   return (
     <>
       <h1>Profile</h1>
