@@ -90,7 +90,9 @@ router.post("/orders", async (req, res) => {
 
     const { body, ...httpResponse } =
       await ordersController.createOrder(collect);
-    res.status(httpResponse.statusCode).json(JSON.parse(body));
+    const parsedBody =
+      typeof body === "string" ? JSON.parse(body) : body;
+    res.status(httpResponse.statusCode).json(parsedBody);
   } catch (error) {
     console.error("Failed to create order:", error);
     res.status(500).json({ error: "Failed to create order." });
