@@ -26,4 +26,4 @@ jobs:
       - run: npm ci
       - run: npm run -w react-frontend lint
       - run: npm run -w react-frontend build
-      - run: npm unit-test
+      - run: npm run unit-test
