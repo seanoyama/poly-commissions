@@ -85,7 +85,7 @@ router.post("/orders", async (req, res) => {
           }
         ]
       },
-      prefer: "return=minimal"
+      prefer: "return=representation"
     };
 
     const { body, ...httpResponse } =
@@ -105,7 +105,7 @@ router.post("/orders/:orderID/capture", async (req, res) => {
     const { orderID } = req.params;
     const collect = {
       id: orderID,
-      prefer: "return=minimal"
+      prefer: "return=representation"
     };
 
     const { body, ...httpResponse } =
