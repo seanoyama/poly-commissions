@@ -16,7 +16,7 @@ export async function uploadPhoto(file: File): Promise<string> {
     .from("images")
     .upload(fileName, file, {
       contentType: file.type,
-      upsert: false,
+      upsert: false
     });
 
   if (error) {
