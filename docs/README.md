@@ -49,14 +49,7 @@ of services.
 
 ## Getting Started
 
-This is an example of how you may give instructions on setting
-up your project locally. To get a local copy up and running
-follow these simple example steps.
-
 ### Prerequisites
-
-This is an example of how to list things you need to use the
-software and how to install them.
 
 - npm
   ```sh
@@ -96,17 +89,18 @@ using Supabase Auth.
 - <u>Unit tests</u> use Jest in both the frontend and backend
   (frontend Jest converts TypeScript to JavaScript for testing)
   - Dependencies:
-    - "npm install -D vitest"
-    - "npm install -D supertest"
-    - "npm install --save-dev jest"
-    - "npm install -D -w react-frontend jest ts-jest
-      @jest/globals"
-    - npm install --workspace react-frontend --save-dev
-      @testing-library/react @testing-library/dom
-      jest-environment-jsdom
-  - Run backend tests with "npm run tests:run-backend"
+    - ```sh
+      npm install -D vitest
+      npm install -D supertest
+      npm install --save-dev jest
+      npm install -D -w react-frontend jest ts-jest@jest/globals
+      npm install --workspace react-frontend --save-dev
+        @testing-library/react @testing-library/dom
+        jest-environment-jsdom
+      ```
+  - Run backend tests with `sh npm run tests:run-backend `
   - Run unit tests in both the react-frontend folder and
-    express-backend folder with "npm run unit-test"
+    express-backend folder with `sh npm run unit-test`
 
 - <u>End-to-End tests</u> utilize Playwright with Typescript and
   simulates the user experience, making sure frontend and
