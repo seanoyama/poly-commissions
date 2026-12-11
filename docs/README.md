@@ -60,6 +60,8 @@ of services.
 
 ### Planning
 
+<img src="../docs/UML-TE3.jpg" alt="Sequence Diagram" width="700">
+
 **TE6: Authentication**
 
 We authenticate users by requiring a calpoly.edu domain and
@@ -74,8 +76,7 @@ using Supabase Auth.
 - supabase.js in the express-backend creates a client that
   auth.js then uses to create a token and time-limited session
 
-  Sequence
-  Diagram<img src="../docs/AuthenticationDiagram-TE6.png" alt="Sequence Diagram" width="400">
+<img src="../docs/AuthenticationDiagram-TE6.png" alt="Sequence Diagram" width="400">
 
 **TE7: Testing**
 
