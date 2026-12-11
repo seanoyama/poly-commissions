@@ -75,7 +75,7 @@ using Supabase Auth.
   auth.js then uses to create a token and time-limited session
 
   Sequence
-  Diagram(<img src="../docs/ArchitectureDiagram.png" alt="Sequence Diagram" width="100">)
+  Diagram(<img src="../docs/AuthenticationDiagram-TE6.png" alt="Sequence Diagram" width="100">)
 
 **TE7: Testing**
 
