@@ -10,7 +10,7 @@ import {
 
 const useAuth = jest.fn<() => unknown>();
 const getSession = jest.fn<() => Promise<unknown>>();
-jest.unstable_mockModule("../SessionContext", () => ({
+jest.unstable_mockModule("../authContext", () => ({
   useAuth
 }));
 jest.unstable_mockModule("../supabase", () => ({

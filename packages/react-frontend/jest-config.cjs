@@ -1,5 +1,3 @@
-// i had to get jest to convert the tsx to js for unit testing - millie
-
 module.exports = {
   testEnvironment: "node",
   roots: ["<rootDir>/src/unit-tests"],

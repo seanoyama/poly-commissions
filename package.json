@@ -19,6 +19,7 @@
   },
   "scripts": {
     "start": "npm run -w react-frontend dev",
+    "test": "node -e \"const { spawnSync } = require('node:child_process'); const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'; let failed = false; for (const args of [['run', 'unit-test', '--workspaces', '--if-present'], ['exec', '--', 'vitest', 'run', 'packages/express-backend/testing'], ['exec', '--workspace', 'react-frontend', '--', 'playwright', 'test']]) { const result = spawnSync(npm, args, { stdio: 'inherit', shell: process.platform === 'win32' }); if (result.error) console.error(result.error); if (result.status !== 0) failed = true; } process.exitCode = failed ? 1 : 0;\"",
     "unit-test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --roots ./packages/express-backend/unit-tests ./packages/react-frontend/src/unit-tests",
     "e2e-test": "npm run e2e-test --workspace react-frontend",
     "test:backend": "vitest",
@@ -26,6 +27,7 @@
     "build": "npm run build --workspaces --if-present"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "jest": "^30.4.2",
     "nodemon": "^1.19.4",
     "supertest": "^7.3.2",

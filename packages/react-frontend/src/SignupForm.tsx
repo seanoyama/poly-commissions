@@ -19,6 +19,7 @@ export default function SignupForm() {
     event: FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
+    const form = event.currentTarget;
     setError("");
     setMessage("");
     setIsSubmitting(true);
@@ -49,7 +50,7 @@ export default function SignupForm() {
       }
 
       setMessage(`Account created for ${result.name ?? name}.`);
-      event.currentTarget.reset();
+      form.reset();
     } catch (err) {
       setError(
         err instanceof Error
@@ -62,7 +63,6 @@ export default function SignupForm() {
       setIsSubmitting(false);
       
     }
-    console.log(error);
   }
 
   return (
@@ -102,6 +102,7 @@ export default function SignupForm() {
         className="LoginEntry"
       />
 
+      {error && <p role="alert">{error}</p>}
       {message && <p>{message}</p>}
 
       <button
