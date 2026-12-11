@@ -74,7 +74,7 @@ using Supabase Auth.
 - supabase.js in the express-backend creates a client that
   auth.js then uses to create a token and time-limited session
 
-  [TE6]
+  [![TE6]]
 
 **TE7: Testing**
 
