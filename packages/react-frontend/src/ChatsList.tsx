@@ -35,7 +35,11 @@ export default function ChatsList(props: ChatsListProps) {
     setLoading(true);
     setError("");
 
-    fetch(url)
+    fetch(url, {
+      headers: {
+        Authorization: `Bearer ${session?.access_token}`
+      }
+    })
       .then((response) => {
         if (!response.ok) {
           throw new Error("Could not load chats");

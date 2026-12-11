@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import {API_URL} from "./constants"
+import { API_URL } from "./constants";
+import { useAuth } from "./authContext";
 type Message = {
   id: string;
   chat_id: string;
@@ -25,20 +26,30 @@ export default function MessageForm({
   user_id,
   onMessageSent
 }: MessageFormProps) {
+  const { session } = useAuth();
   const [body, setBody] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
     setError("");
 
-    if (!chat_id || !user_id) { // this case should be impossible since someone not logged in wouldn't see the message form I think
-      setError("A chat and signed-in user are required to send a message.");
+    if (!chat_id || !user_id) {
+      // this case should be impossible since someone not logged in wouldn't see the message form I think
+      setError(
+        "A chat and signed-in user are required to send a message."
+      );
       return;
     }
 
-    const message: NewMessage = { body: body.trim(), chat_id, user_id };
+    const message: NewMessage = {
+      body: body.trim(),
+      chat_id,
+      user_id
+    };
     if (!message.body) {
       setError("Enter a message before sending.");
       return;
@@ -48,7 +59,10 @@ export default function MessageForm({
     try {
       const response = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.access_token}`
+        },
         body: JSON.stringify(message)
       });
 
@@ -60,7 +74,11 @@ export default function MessageForm({
       setBody("");
       onMessageSent();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to send message.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to send message."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -78,7 +96,9 @@ export default function MessageForm({
         disabled={isSubmitting}
       />
       {error && <p role="alert">{error}</p>}
-      <button type="submit" disabled={isSubmitting || !chat_id || !user_id}>
+      <button
+        type="submit"
+        disabled={isSubmitting || !chat_id || !user_id}>
         {isSubmitting ? "Sending..." : "Send"}
       </button>
     </form>

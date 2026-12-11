@@ -10,12 +10,35 @@ const fail = (res, err) =>
 
 router.get("/", async (req, res) => {
   try {
-    let query = supabase.from("chats").select("*");
-    if(req.query.user){
-      query = query.or(`user_one.eq.${req.query.user},user_two.eq.${req.query.user}`);
+    const token = req.headers.authorization?.replace(
+      "Bearer ",
+      ""
+    );
+    if (!token) {
+      return res
+        .status(401)
+        .json({ error: "Missing authorization token" });
     }
-    if(req.query.user_two){
-      query = query.or(`user_one.eq.${req.query.user_two},user_two.eq.${req.query.user_two}`);
+
+    const {
+      data: { user },
+      error: authError
+    } = await supabase.auth.getUser(token);
+    if (authError || !user) {
+      return res
+        .status(401)
+        .json({ error: "Invalid or expired token" });
+    }
+    let query = supabase.from("chats").select("*");
+    if (req.query.user) {
+      query = query.or(
+        `user_one.eq.${req.query.user},user_two.eq.${req.query.user}`
+      );
+    }
+    if (req.query.user_two) {
+      query = query.or(
+        `user_one.eq.${req.query.user_two},user_two.eq.${req.query.user_two}`
+      );
     }
     const { data, error } = await query;
     if (error) throw error;
@@ -27,6 +50,25 @@ router.get("/", async (req, res) => {
 
 router.get("/:id", async (req, res) => {
   try {
+    const token = req.headers.authorization?.replace(
+      "Bearer ",
+      ""
+    );
+    if (!token) {
+      return res
+        .status(401)
+        .json({ error: "Missing authorization token" });
+    }
+
+    const {
+      data: { user },
+      error: authError
+    } = await supabase.auth.getUser(token);
+    if (authError || !user) {
+      return res
+        .status(401)
+        .json({ error: "Invalid or expired token" });
+    }
     const { data, error } = await supabase
       .from("chats")
       .select("*")
@@ -41,6 +83,25 @@ router.get("/:id", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
+    const token = req.headers.authorization?.replace(
+      "Bearer ",
+      ""
+    );
+    if (!token) {
+      return res
+        .status(401)
+        .json({ error: "Missing authorization token" });
+    }
+
+    const {
+      data: { user },
+      error: authError
+    } = await supabase.auth.getUser(token);
+    if (authError || !user) {
+      return res
+        .status(401)
+        .json({ error: "Invalid or expired token" });
+    }
     const { data, error } = await supabase
       .from("chats")
       .insert(req.body)
