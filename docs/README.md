@@ -74,7 +74,8 @@ using Supabase Auth.
 - supabase.js in the express-backend creates a client that
   auth.js then uses to create a token and time-limited session
 
-  [![Sequence Diagram][TE6]]
+  Sequence
+  Diagram(<img src="../docs/ArchitectureDiagram.png" alt="Sequence Diagram" width="100">)
 
 **TE7: Testing**
 
