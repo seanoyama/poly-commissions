@@ -17,9 +17,7 @@
         <li><a href="#installation">Installation</a></li>
       </ul>
     </li>
-    <li><a href="#screenshots">ScreenShots</a></li>
-    <li><a href="#palnning">Planning</a></li>
-    <li><a href="#license">License</a></li>
+    <li><a href="#planning">Planning</a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
@@ -56,11 +54,7 @@ of services.
   npm install npm@latest -g
   ```
 
-### Screenshots
-
 ### Planning
-
-<img src="../docs/UML-TE3.jpg" alt="Sequence Diagram" width="700">
 
 **TE6: Authentication**
 
@@ -216,6 +210,15 @@ export function DateWithTime(props: any){
     return formatted_date;
 }
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- CONTACT -->
+
+## Contact
+
+Project Link:
+[https://github.com/seanoyama/](https://github.com/seanoyama/poly-commissions)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
