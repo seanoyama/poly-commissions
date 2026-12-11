@@ -26,8 +26,8 @@
 
 ## About The Project
 
-[![Product Name Screen Shot][product-screenshot]](https://polycommissions.vercel.app/)
-For students who want to offer or commission services, Poly
+[Poly Commisions](https://polycommissions.vercel.app/) For
+students who want to offer or commission services, Poly
 Commissions is a general software which allows trading services
 with fellow students. Our product ensures that users are Cal
 Poly Students and allows not only payment but also the exchange
