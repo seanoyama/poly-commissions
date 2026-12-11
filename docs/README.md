@@ -74,6 +74,8 @@ using Supabase Auth.
 - supabase.js in the express-backend creates a client that
   auth.js then uses to create a token and time-limited session
 
+  [TE6]
+
 **TE7: Testing**
 
 - <u>Systems tests</u> use Vitest for comparing expected values
@@ -98,9 +100,9 @@ using Supabase Auth.
         @testing-library/react @testing-library/dom
         jest-environment-jsdom
       ```
-  - Run backend tests with `sh npm run tests:run-backend `
+  - Run backend tests with `npm run tests:run-backend `
   - Run unit tests in both the react-frontend folder and
-    express-backend folder with `sh npm run unit-test`
+    express-backend folder with `npm run unit-test`
 
 - <u>End-to-End tests</u> utilize Playwright with Typescript and
   simulates the user experience, making sure frontend and
@@ -213,8 +215,11 @@ export function DateWithTime(props: any){
 }
 ```
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 <!-- MARKDOWN LINKS & IMAGES -->
 
+[TE6]: docs/AuthenticationDiagram-TE6.png
 [React.js]:
   https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
 [React-url]: https://reactjs.org/
