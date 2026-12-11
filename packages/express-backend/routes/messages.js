@@ -58,6 +58,25 @@ router.get("/:id", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
+    const token = req.headers.authorization?.replace(
+      "Bearer ",
+      ""
+    );
+    if (!token) {
+      return res
+        .status(401)
+        .json({ error: "Missing authorization token" });
+    }
+
+    const {
+      data: { user },
+      error: authError
+    } = await supabase.auth.getUser(token);
+    if (authError || !user) {
+      return res
+        .status(401)
+        .json({ error: "Invalid or expired token" });
+    }
     const { data, error } = await supabase
       .from("messages")
       .insert(req.body)
