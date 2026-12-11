@@ -44,11 +44,6 @@ of services.
 - [![Supabase][Supabase.com]][Supabse-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-## Getting Started
-
-This is an example of how you may give instructions on setting
-up your project locally. To get a local copy up and running
-follow these simple example steps.
 
 <!-- GETTING STARTED -->
 
@@ -229,27 +224,27 @@ export function DateWithTime(props: any){
 [React.js]:
   https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
 [React-url]: https://reactjs.org/
-[Express]:
+[Express.js]:
   https://img.shields.io/badge/Express.js-%23404d59.svg?logo=express&logoColor=%2361DAFB
 [Express-url]: https://expressjs.com/
-[Supabase]:
+[Supabase.com]:
   https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=fff
 [Supabse-url]: https://supabase.com/
-[Render]:
+[Render.com]:
   https://img.shields.io/badge/Render-46E3B7?logo=render&logoColor=000
 [Render-url]: https://render.com/
-[Vercel]:
+[Vercel.com]:
   https://img.shields.io/badge/Vercel-%23000000.svg?logo=vercel&logoColor=white
 [Vercel-url]: https://vercel.com
-[Jest]:
+[Jest.io]:
   https://img.shields.io/badge/Jest-C21325?logo=jest&logoColor=fff
 [Jest-url]: https://jestjs.io/
-[Playwright]:
+[Playwright.dev]:
   https://custom-icon-badges.demolab.com/badge/Playwright-2EAD33?logo=playwright&logoColor=fff
 [Playwright-url]: https://playwright.dev/
-[Vitest]:
+[Vitest.dev]:
   https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=fff
 [Vitest-url]: https://vitest.dev/
-[Paypal]:
+[Paypal.com]:
   https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=fff
 [Paypal-url]: https://www.paypal.com/us/home
