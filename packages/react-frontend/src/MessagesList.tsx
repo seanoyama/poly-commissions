@@ -5,6 +5,7 @@ import { UserName } from "./services/userData";
 import { DateWithTime } from "./services/dateConverter";
 import { API_URL } from "./constants";
 import type { BarterRequest } from "./BarterRequestsList";
+import { useAuth } from "./authContext";
 
 type Message = {
   id: string;
@@ -24,6 +25,7 @@ interface MessageListProps {
 }
 
 export default function MessagesList(props: MessageListProps) {
+  const { session } = useAuth();
   const chat_id = props.chat_id;
   const refreshKey = props.refreshKey;
   const barterRequests: BarterRequest[] =
@@ -68,7 +70,11 @@ export default function MessagesList(props: MessageListProps) {
     setLoading(true);
     setError("");
 
-    fetch(url)
+    fetch(url, {
+      headers: {
+        Authorization: `Bearer ${session?.access_token}`
+      }
+    })
       .then((response) => {
         if (!response.ok) {
           throw new Error("Could not load messages");
