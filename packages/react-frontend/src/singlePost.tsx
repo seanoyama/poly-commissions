@@ -50,6 +50,7 @@ export default function SinglePost({ id }: SinglePostProps) {
   return (
     <section>
       <h1>Post: {post?.title}</h1>
+      <h3>Created by: <a href={`/users/${post?.user_id}`}><UserName uuid={`${post?.user_id}`}></UserName></a></h3>
       <h2>{post?.category}</h2>
       <section className="post-page-image">
         <img src={post?.images[0]}></img>
