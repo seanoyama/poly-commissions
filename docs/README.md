@@ -74,7 +74,7 @@ using Supabase Auth.
 - supabase.js in the express-backend creates a client that
   auth.js then uses to create a token and time-limited session
 
-  [![TE6]]
+  [![Sequence Diagram][TE6]]
 
 **TE7: Testing**
 
@@ -219,7 +219,7 @@ export function DateWithTime(props: any){
 
 <!-- MARKDOWN LINKS & IMAGES -->
 
-[TE6]: docs/AuthenticationDiagram-TE6.png
+[TE6]: /AuthenticationDiagram-TE6.png
 [React.js]:
   https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
 [React-url]: https://reactjs.org/
