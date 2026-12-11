@@ -54,7 +54,7 @@ of services.
   npm install npm@latest -g
   ```
 
-### Planning
+## Planning
 
 **TE6: Authentication**
 
