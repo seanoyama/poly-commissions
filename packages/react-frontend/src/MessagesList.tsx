@@ -61,6 +61,12 @@ export default function MessagesList(props: MessageListProps) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!session?.access_token) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMessages([]);
+      setLoading(false);
+      return;
+    }
     let url = `${API_URL}/messages`;
     if (chat_id) {
       url += "?chat_id=" + chat_id;
@@ -90,7 +96,7 @@ export default function MessagesList(props: MessageListProps) {
       .finally(() => {
         setLoading(false);
       });
-  }, [chat_id, refreshKey]);
+  }, [chat_id, refreshKey, session?.access_token]);
 
   return (
     <section className="messages">
